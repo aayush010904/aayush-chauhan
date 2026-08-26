@@ -75,9 +75,9 @@ export const profile = {
     { name: 'Backend Development', value: 72 },
   ],
   stats: [
-    { label: 'Projects Built', value: '4+' },
+    { label: 'Projects Built', value: '5+' },
     { label: 'Hackathons Won', value: '2' },
-    { label: 'CGPA', value: '8.03' },
+    { label: 'CGPA', value: '8.10' },
   ],
   contact: {
     email: 'aayushchauhan019@gmail.com',
