@@ -6,6 +6,7 @@ import ScrollToTop from './components/ScrollToTop';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import ProjectsPage from './pages/ProjectsPage';
+import ExperiencePage from './pages/ExperiencePage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
 import ResearchPage from './pages/ResearchPage';
 import ResearchDetailPage from './pages/ResearchDetailPage';
@@ -25,6 +26,7 @@ function AnimatedRoutes() {
         <Route path="/home" element={<PageWrapper><HomePage /></PageWrapper>} />
         <Route path="/about" element={<PageWrapper><AboutPage /></PageWrapper>} />
         <Route path="/projects" element={<PageWrapper><ProjectsPage /></PageWrapper>} />
+        <Route path="/experience" element={<PageWrapper><ExperiencePage /></PageWrapper>} />
         <Route path="/projects/:slug" element={<PageWrapper><ProjectDetailPage /></PageWrapper>} />
         <Route path="/research" element={<PageWrapper><ResearchPage /></PageWrapper>} />
         <Route path="/research/:slug" element={<PageWrapper><ResearchDetailPage /></PageWrapper>} />

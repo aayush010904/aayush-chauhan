@@ -1,5 +1,5 @@
-import { useMemo, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Download, Play } from 'lucide-react';
 import GlassCard from '../components/ui/GlassCard';
@@ -12,6 +12,15 @@ export default function HomePage() {
   const featured = useMemo(() => projects.filter((project) => project.featured), []);
   const quickMix = useMemo(() => projects.slice(0, 4), []);
   const railRef = useRef(null);
+  const [activeExperience, setActiveExperience] = useState(0);
+
+  useEffect(() => {
+    if (profile.experience.length < 2) return undefined;
+    const timer = window.setInterval(() => {
+      setActiveExperience((current) => (current + 1) % profile.experience.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   return (
     <div className="space-y-6 pb-6">
@@ -170,15 +179,27 @@ export default function HomePage() {
         <ScrollReveal delay={0.1}>
           <GlassCard className="p-4 md:p-5 h-full">
             <h2 className="font-semibold mb-2 md:mb-3 text-sm md:text-[15px]">Experience</h2>
-            <div className="space-y-2.5">
-              {profile.experience.map((item) => (
-                <div key={item.company} className="rounded-lg bg-white/[0.04] p-3 md:p-4">
-                  <p className="font-medium text-xs md:text-sm">{item.role}</p>
-                  <p className="text-[12px] md:text-[13px] text-textMuted mt-0.5">{item.company} · {item.duration}</p>
-                  <p className="text-[12px] md:text-[13px] text-slate-300 mt-1.5 md:mt-2 leading-relaxed">{item.impact}</p>
-                </div>
-              ))}
+            <div className="rounded-lg bg-white/[0.04] p-3 md:p-4 min-h-36">
+              <AnimatePresence mode="wait">
+                {profile.experience.length > 0 && (
+                  <motion.div
+                    key={profile.experience[activeExperience]?.company}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.25 }}
+                    aria-live="polite"
+                  >
+                    <p className="font-medium text-xs md:text-sm">{profile.experience[activeExperience].role}</p>
+                    <p className="text-[12px] md:text-[13px] text-textMuted mt-0.5">{profile.experience[activeExperience].company} · {profile.experience[activeExperience].duration}</p>
+                    <p className="text-[12px] md:text-[13px] text-slate-300 mt-1.5 md:mt-2 leading-relaxed">{profile.experience[activeExperience].impact}</p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
+            <Link to="/experience" className="inline-flex items-center gap-1 mt-2 text-xs font-medium text-textMuted hover:text-accent transition-colors">
+              More experience <ArrowRight size={13} />
+            </Link>
           </GlassCard>
         </ScrollReveal>
       </div>

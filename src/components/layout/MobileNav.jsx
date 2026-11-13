@@ -6,6 +6,7 @@ const navItems = [
   { to: '/home', label: 'Home' },
   { to: '/about', label: 'About' },
   { to: '/projects', label: 'Projects' },
+  { to: '/experience', label: 'Experience' },
   { to: '/research', label: 'Research' },
   { to: '/contact', label: 'Contact' },
   { to: '/other-side', label: 'Something More', accent: true },

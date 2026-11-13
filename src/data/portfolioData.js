@@ -16,9 +16,47 @@ export const profile = {
   ],
   experience: [
     {
+      company: 'International Space Games (ISG) 2026, Team India',
+      mark: 'ISG',
+      logo: '/img/isg.svg',
+      role: 'Crew Member, Indian Team ',
+      location: 'Moscow, Russia',
+      duration: 'Oct–Nov 2026',
+      startDate: '2026-10-01',
+      impact: 'Represented India and the University of Delhi in a multinational simulated Mars expedition, contributing to engineering challenges for sustaining an extraterrestrial settlement.',
+      highlights: [
+        'Worked with multinational teams on engineering challenges for sustaining an extraterrestrial settlement.',
+        'Operated mission communication systems, ran engineering model experiments, analysed results, and wrote technical reports for mission research.',
+      ],
+      gallery: [
+        { src: '/img/ISG1.jpeg', alt: 'Team India crew members at the International Space Games' },
+        { src: '/img/ISG2.jpeg', alt: 'Team India members with certificates at the International Space Games 2026' },
+        { src: '/img/ISG3.jpeg', alt: 'Team India crew members at the Mars simulation site' },
+      ],
+    },
+    {
+      company: 'Warship Design Bureau (WDB), Indian Navy',
+      mark: 'WDB',
+      logo: '/img/navy.png',
+      role: 'Summer Intern',
+      location: 'Delhi, India',
+      duration: 'Summer 2026',
+      startDate: '2026-05-01',
+      impact: 'Built an automated electromagnetic simulation and RCS prediction workflow that sped up signature prediction by 50% and reduced experiment iteration time from days to hours.',
+      highlights: [
+        'Built an automated electromagnetic simulation pipeline with Python, NumPy, and CadQuery over 3D geometries to generate synthetic training datasets and remove manual data-extraction bottlenecks.',
+        'Trained Radar Cross Section (RCS) prediction models in PyTorch, speeding up signature prediction by 50% and cutting experiment iteration time from days to hours.',
+        'Visualized convergence across multi-architecture training logs with Matplotlib and Pandas, producing performance reports that guided senior researchers’ model-selection decisions.',
+      ],
+    },
+    {
       company: 'Vectura Fertin Pharma',
+      mark: 'VF',
+      logo: '/img/vectura.jpg',
       role: 'Sales & Marketing Executive',
+      location: 'India',
       duration: 'Summer 2024',
+      startDate: '2024-06-01',
       impact: 'Drove a 15% market penetration increase and 30% uplift in customer engagement by developing data-driven strategies and analyzing user feedback for the "Tobacco-Free India" initiative.',
     },
   ],
@@ -64,7 +102,8 @@ export const profile = {
   timeline: [
     { year: '2023', title: 'Started Engineering Journey', description: 'Began B.Tech at University of Delhi, focused on electronics and software foundations.' },
     { year: '2024', title: 'ML Specialization & Internship', description: 'Completed Stanford ML Specialization. Interned at Vectura Fertin Pharma. Won D3 Hackathon & HackLLM.' },
-    { year: '2025', title: 'Research & Deep Learning', description: 'Published AI/ML research. Built production-grade deep learning projects. Recieved NITORI Scholarship.' },
+    { year: '2025', title: 'Research & Deep Learning', description: 'Published AI/ML research. Built deep learning projects. Received the NITORI Scholarship.' },
+    { year: '2026', title: 'Applied ML & International Collaboration', description: 'Built electromagnetic signature prediction models during a Warship Design Bureau internship, then represented India and the University of Delhi at the International Space Games in Moscow.' },
   ],
   proficiency: [
     { name: 'Machine Learning', value: 88 },
@@ -84,7 +123,7 @@ export const profile = {
     phone: '+91 99581 06338',
     linkedin: 'https://www.linkedin.com/in/aayushchauhan019',
     github: 'https://github.com/aayush010904',
-    resumeUrl: '/docs/aayush-resume.pdf',
+    resumeUrl: '/docs/resume-aayush.pdf',
   },
 };
 
@@ -210,6 +249,33 @@ export const projects = [
       '/img/saferoad2.png',
     ],
   },
+  {
+    id: 'prj-5',
+    slug: 'idoc',
+    title: 'iDoc',
+    subtitle: 'Intelligent Document Q&A System',
+    year: 2025,
+    featured: true,
+    tech: ['FastAPI', 'Groq', 'Llama 3', 'Pinecone', 'SentenceTransformers'],
+    cover: '/img/idoc1.png',
+    overview:
+      'An LLM-powered document analysis system that processes PDF, Word, and email files, retrieves relevant passages with semantic search, and answers questions grounded in document content.',
+    problem:
+      'Finding specific answers across long insurance, legal, HR, and compliance documents can be slow and difficult, especially when information is spread across different file formats.',
+    solution:
+      'Built an asynchronous FastAPI pipeline for document download, format-specific text extraction, chunking, and embedding. The system stores vectors in Pinecone and uses Groq-hosted Llama 3 to answer questions from retrieved context, with bearer-token authentication.',
+    impact:
+      'Provides a single question-answering workflow for PDF, DOC/DOCX, and EML/MSG documents, with concurrent question processing and concise responses.',
+    achievements: [
+      'Multi-format document extraction for PDF, Word, and email files',
+      'Semantic retrieval with 384-dimensional SentenceTransformer embeddings and Pinecone',
+      'Async FastAPI question answering with authenticated API access',
+    ],
+    links: {
+      github : 'https://github.com/aayush010904/rag-document-qa',
+    },
+    gallery: ['/img/idoc2.png'],
+  },
 ];
 
 export const research = [
@@ -237,7 +303,7 @@ export const research = [
     id: 'res-2',
     slug: 'deep-learning-malware-analysis',
     title: 'Deep Learning for Malware Analysis and Classification',
-    year: 2025,
+    year: 2026,
     featured: true,
     domain: ['AI', 'Deep Learning', 'Cybersecurity'],
     cover: '/img/malware.png',
@@ -247,9 +313,9 @@ export const research = [
       'Surveyed and benchmarked state-of-the-art deep learning architectures applied to static and dynamic malware analysis, including feature extraction from PE headers, API call sequences, and opcode graphs.',
     results:
       'Provided a comprehensive taxonomy of DL-based malware classifiers and identified directions for future research in adversarial robustness.',
-    publication: 'Book Chapter — In Press',
+    publication: 'Book Chapter — Cybersecurity of Information Systems, 2026',
     links: {
-      paper: 'https://books.google.co.in/books?id=ggnQEQAAQBAJ&lpg=PA123&ots=ExOZ5h6G2Q&lr&pg=PA122#v=onepage&q&f=false',
+      paper: 'https://doi.org/10.1515/9783112212158-005',
     },
   },
 ];
@@ -280,6 +346,7 @@ export const artistProfile = {
 export const topSuggestions = [
   { label: 'All', to: '/home' },
   { label: 'Projects', to: '/projects' },
+  { label: 'Experience', to: '/experience' },
   { label: 'Research', to: '/research' },
   { label: 'Contact', to: '/contact' },
   { label: 'Something More', to: '/other-side', accent: true },

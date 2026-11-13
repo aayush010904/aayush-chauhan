@@ -47,16 +47,6 @@ export default function ProjectDetailPage() {
               >
                 GitHub <ArrowUpRight size={14} />
               </motion.a>
-              <motion.a
-                href={project.links.demo}
-                target="_blank"
-                rel="noreferrer"
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                className="rounded-full px-4 py-2 bg-accent text-black font-medium hover:bg-accent-hover transition-colors duration-150 inline-flex items-center gap-2 text-sm shadow-lg shadow-accent/20"
-              >
-                Live Demo <ArrowUpRight size={14} />
-              </motion.a>
             </div>
           </div>
         </GlassCard>

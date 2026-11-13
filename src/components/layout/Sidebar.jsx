@@ -1,5 +1,5 @@
 import { Link, NavLink } from 'react-router-dom';
-import { House, User, FolderKanban, FlaskConical, Mail, Music, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { House, User, FolderKanban, Briefcase, FlaskConical, Mail, Music, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useMemo } from 'react';
 import { getPinnedLibrary } from '../../data/portfolioData';
@@ -8,6 +8,7 @@ const navItems = [
   { to: '/home', label: 'Home', icon: House },
   { to: '/about', label: 'About', icon: User },
   { to: '/projects', label: 'Projects', icon: FolderKanban },
+  { to: '/experience', label: 'Experience', icon: Briefcase },
   { to: '/research', label: 'Research', icon: FlaskConical },
   { to: '/contact', label: 'Contact', icon: Mail },
   { to: '/other-side', label: 'Something More', icon: Music, accent: true },

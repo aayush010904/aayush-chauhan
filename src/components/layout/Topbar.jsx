@@ -9,6 +9,7 @@ const titles = {
   '/home': 'Home',
   '/about': 'About',
   '/projects': 'Projects',
+  '/experience': 'Experience',
   '/research': 'Research',
   '/contact': 'Contact',
   '/other-side': 'Something More',
