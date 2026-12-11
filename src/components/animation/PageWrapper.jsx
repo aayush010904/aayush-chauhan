@@ -1,9 +1,9 @@
 import { motion } from 'framer-motion';
 
 const pageVariants = {
-  initial: { opacity: 0, y: 10 },
+  initial: { opacity: 0, y: 12 },
   animate: { opacity: 1, y: 0 },
-  exit: { opacity: 0, y: -6 },
+  exit: { opacity: 0, y: -8 },
 };
 
 export default function PageWrapper({ children }) {
@@ -13,8 +13,8 @@ export default function PageWrapper({ children }) {
       initial="initial"
       animate="animate"
       exit="exit"
-      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-      className="h-full"
+      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+      className="min-h-full"
     >
       {children}
     </motion.div>

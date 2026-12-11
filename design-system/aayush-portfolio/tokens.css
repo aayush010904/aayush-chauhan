@@ -1,0 +1,48 @@
+/* Alabaster & Cobalt — Light-First Design Tokens */
+:root,
+[data-theme='light'] {
+  --color-background: #FAFAFA;
+  --color-card: #FFFFFF;
+  --color-muted: #F4F4F5;
+  --color-foreground: #09090B;
+  --color-muted-foreground: #52525B;
+  --color-subtle-foreground: #71717A;
+  --color-border: #E4E4E7;
+  --color-border-strong: #D4D4D8;
+  --color-accent: #2563EB;
+  --color-accent-hover: #1D4ED8;
+  --color-primary: #09090B;
+  --color-on-primary: #FAFAFA;
+  --color-destructive: #DC2626;
+  --color-ring: #2563EB;
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+}
+
+/* Obsidian & Luminous Blue — Dark Mode Tokens */
+[data-theme='dark'],
+.dark {
+  --color-background: #09090B;
+  --color-card: #111114;
+  --color-muted: #18181B;
+  --color-foreground: #FAFAFA;
+  --color-muted-foreground: #A1A1AA;
+  --color-subtle-foreground: #71717A;
+  --color-border: #27272A;
+  --color-border-strong: #3F3F46;
+  --color-accent: #3B82F6;
+  --color-accent-hover: #60A5FA;
+  --color-primary: #FAFAFA;
+  --color-on-primary: #09090B;
+  --color-destructive: #EF4444;
+  --color-ring: #3B82F6;
+}

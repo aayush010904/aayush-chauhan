@@ -1,26 +1,20 @@
-import { motion } from 'framer-motion';
-
 export default function Gallery({ images }) {
+  if (!images?.length) return null;
+
   return (
-    <div
-      className="grid gap-2.5 max-w-2xl"
-      style={{ gridTemplateColumns: `repeat(${images.length}, 1fr)` }}
-    >
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
       {images.map((image, index) => (
-        <motion.div
+        <figure
           key={image}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: index * 0.08, duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="aspect-square rounded-md overflow-hidden shadow-card max-h-48"
+          className="rounded-2xl overflow-hidden border border-line bg-surface aspect-[16/10]"
         >
           <img
             src={image}
-            alt={`Gallery image ${index + 1}`}
+            alt={`Project visual ${index + 1}`}
             loading="lazy"
-            className="h-full w-full object-cover hover:scale-[1.04] transition-transform duration-500 ease-out-expo"
+            className="h-full w-full object-cover"
           />
-        </motion.div>
+        </figure>
       ))}
     </div>
   );

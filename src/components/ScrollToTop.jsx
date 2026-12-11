@@ -2,15 +2,19 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 export default function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    // Scroll the main content area to top on route change
-    const main = document.querySelector('main');
-    if (main) {
-      main.scrollTo({ top: 0, behavior: 'instant' });
+    if (hash) return;
+    if (pathname.startsWith('/projects/') || pathname.startsWith('/research/')) {
+      document.body.style.overflow = '';
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      const raf = window.requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      });
+      return () => window.cancelAnimationFrame(raf);
     }
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return null;
 }

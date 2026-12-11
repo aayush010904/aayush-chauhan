@@ -1,0 +1,608 @@
+{
+  "version": 1,
+  "targets": [
+    "src"
+  ],
+  "items": [
+    {
+      "kind": "file",
+      "value": "src/App.jsx",
+      "file": "src/App.jsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/",
+      "line": 47,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "route",
+      "value": "/",
+      "line": 23,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "route",
+      "value": "/home",
+      "line": 24,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "route",
+      "value": "/about",
+      "line": 25,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "route",
+      "value": "/projects",
+      "line": 26,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "route",
+      "value": "/experience",
+      "line": 27,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "route",
+      "value": "/research",
+      "line": 28,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "route",
+      "value": "/contact",
+      "line": 29,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "route",
+      "value": "/other-side",
+      "line": 30,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "route",
+      "value": "/projects/:slug",
+      "line": 31,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "route",
+      "value": "/research/:slug",
+      "line": 39,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "route",
+      "value": "*",
+      "line": 47,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ScrollToTop.jsx",
+      "file": "src/components/ScrollToTop.jsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/animation/PageWrapper.jsx",
+      "file": "src/components/animation/PageWrapper.jsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/layout/AppShell.jsx",
+      "file": "src/components/layout/AppShell.jsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "#main-content",
+      "line": 14,
+      "file": "src/components/layout/AppShell.jsx"
+    },
+    {
+      "kind": "id",
+      "value": "main-content",
+      "line": 20,
+      "file": "src/components/layout/AppShell.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/layout/Footer.jsx",
+      "file": "src/components/layout/Footer.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick scrollToTop",
+      "line": 48,
+      "file": "src/components/layout/Footer.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/layout/Navbar.jsx",
+      "file": "src/components/layout/Navbar.jsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/",
+      "line": 126,
+      "file": "src/components/layout/Navbar.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleLogoClick",
+      "line": 127,
+      "file": "src/components/layout/Navbar.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleNavClick",
+      "line": 146,
+      "file": "src/components/layout/Navbar.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick toggleTheme",
+      "line": 169,
+      "file": "src/components/layout/Navbar.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setMobileOpen",
+      "line": 189,
+      "file": "src/components/layout/Navbar.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleNavClick",
+      "line": 216,
+      "file": "src/components/layout/Navbar.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/sections/AboutSection.jsx",
+      "file": "src/components/sections/AboutSection.jsx",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "about",
+      "line": 38,
+      "file": "src/components/sections/AboutSection.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/sections/ContactSection.jsx",
+      "file": "src/components/sections/ContactSection.jsx",
+      "line": 1
+    },
+    {
+      "kind": "field",
+      "value": "name",
+      "line": 124,
+      "file": "src/components/sections/ContactSection.jsx"
+    },
+    {
+      "kind": "field",
+      "value": "email",
+      "line": 141,
+      "file": "src/components/sections/ContactSection.jsx"
+    },
+    {
+      "kind": "field",
+      "value": "message",
+      "line": 160,
+      "file": "src/components/sections/ContactSection.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit handleSubmit",
+      "line": 115,
+      "file": "src/components/sections/ContactSection.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleCopyEmail",
+      "line": 222,
+      "file": "src/components/sections/ContactSection.jsx"
+    },
+    {
+      "kind": "id",
+      "value": "contact",
+      "line": 96,
+      "file": "src/components/sections/ContactSection.jsx"
+    },
+    {
+      "kind": "id",
+      "value": "contact-name",
+      "line": 125,
+      "file": "src/components/sections/ContactSection.jsx"
+    },
+    {
+      "kind": "id",
+      "value": "contact-email",
+      "line": 142,
+      "file": "src/components/sections/ContactSection.jsx"
+    },
+    {
+      "kind": "id",
+      "value": "contact-message",
+      "line": 161,
+      "file": "src/components/sections/ContactSection.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/sections/ExperienceSection.jsx",
+      "file": "src/components/sections/ExperienceSection.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick openLightbox",
+      "line": 259,
+      "file": "src/components/sections/ExperienceSection.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick jumpToRole",
+      "line": 329,
+      "file": "src/components/sections/ExperienceSection.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose closeLightbox",
+      "line": 403,
+      "file": "src/components/sections/ExperienceSection.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick showPrev",
+      "line": 419,
+      "file": "src/components/sections/ExperienceSection.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick showNext",
+      "line": 427,
+      "file": "src/components/sections/ExperienceSection.jsx"
+    },
+    {
+      "kind": "id",
+      "value": "experience",
+      "line": 288,
+      "file": "src/components/sections/ExperienceSection.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/sections/HeroSection.jsx",
+      "file": "src/components/sections/HeroSection.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick scrollToSection",
+      "line": 279,
+      "file": "src/components/sections/HeroSection.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick jumpToChapter",
+      "line": 314,
+      "file": "src/components/sections/HeroSection.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick jumpToChapter",
+      "line": 350,
+      "file": "src/components/sections/HeroSection.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick scrollToSection",
+      "line": 365,
+      "file": "src/components/sections/HeroSection.jsx"
+    },
+    {
+      "kind": "id",
+      "value": "hero",
+      "line": 143,
+      "file": "src/components/sections/HeroSection.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/sections/WorkSection.jsx",
+      "file": "src/components/sections/WorkSection.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChange handleFilterChange",
+      "line": 285,
+      "file": "src/components/sections/WorkSection.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleSelectIndex",
+      "line": 416,
+      "file": "src/components/sections/WorkSection.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange handleFilterChange",
+      "line": 492,
+      "file": "src/components/sections/WorkSection.jsx"
+    },
+    {
+      "kind": "id",
+      "value": "work",
+      "line": 261,
+      "file": "src/components/sections/WorkSection.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/shared/Gallery.jsx",
+      "file": "src/components/shared/Gallery.jsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/three/NeuralSiliconDie.jsx",
+      "file": "src/components/three/NeuralSiliconDie.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerMove handlePointerMove",
+      "line": 599,
+      "file": "src/components/three/NeuralSiliconDie.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerDown handlePointerDown",
+      "line": 600,
+      "file": "src/components/three/NeuralSiliconDie.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerUp handlePointerUp",
+      "line": 601,
+      "file": "src/components/three/NeuralSiliconDie.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerLeave handlePointerUp",
+      "line": 602,
+      "file": "src/components/three/NeuralSiliconDie.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ui/AmbientParticles.jsx",
+      "file": "src/components/ui/AmbientParticles.jsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ui/AppleReveal.jsx",
+      "file": "src/components/ui/AppleReveal.jsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ui/Badge.jsx",
+      "file": "src/components/ui/Badge.jsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ui/Button.jsx",
+      "file": "src/components/ui/Button.jsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ui/CursorAura.jsx",
+      "file": "src/components/ui/CursorAura.jsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ui/Dialog.jsx",
+      "file": "src/components/ui/Dialog.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 53,
+      "file": "src/components/ui/Dialog.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 70,
+      "file": "src/components/ui/Dialog.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ui/MagicCard.jsx",
+      "file": "src/components/ui/MagicCard.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerMove handlePointerMove",
+      "line": 61,
+      "file": "src/components/ui/MagicCard.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerLeave handlePointerLeave",
+      "line": 62,
+      "file": "src/components/ui/MagicCard.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ui/Marquee.jsx",
+      "file": "src/components/ui/Marquee.jsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ui/MaskedText.jsx",
+      "file": "src/components/ui/MaskedText.jsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ui/NumberTicker.jsx",
+      "file": "src/components/ui/NumberTicker.jsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ui/ScrollProgress.jsx",
+      "file": "src/components/ui/ScrollProgress.jsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ui/SwipeCardStack.jsx",
+      "file": "src/components/ui/SwipeCardStack.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onDragEnd if",
+      "line": 76,
+      "file": "src/components/ui/SwipeCardStack.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setDirection",
+      "line": 108,
+      "file": "src/components/ui/SwipeCardStack.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick goPrev",
+      "line": 128,
+      "file": "src/components/ui/SwipeCardStack.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick goNext",
+      "line": 136,
+      "file": "src/components/ui/SwipeCardStack.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ui/Tabs.jsx",
+      "file": "src/components/ui/Tabs.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onChange",
+      "line": 32,
+      "file": "src/components/ui/Tabs.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/context/ThemeContext.jsx",
+      "file": "src/context/ThemeContext.jsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/data/portfolioData.js",
+      "file": "src/data/portfolioData.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/index.css",
+      "file": "src/index.css",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/utils.js",
+      "file": "src/lib/utils.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/main.jsx",
+      "file": "src/main.jsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/pages/HomePage.jsx",
+      "file": "src/pages/HomePage.jsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "#",
+      "line": 22,
+      "file": "src/pages/HomePage.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/pages/ProjectDetailPage.jsx",
+      "file": "src/pages/ProjectDetailPage.jsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/#work",
+      "line": 38,
+      "file": "src/pages/ProjectDetailPage.jsx"
+    },
+    {
+      "kind": "link",
+      "value": "/#work",
+      "line": 57,
+      "file": "src/pages/ProjectDetailPage.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setActiveImgIdx",
+      "line": 137,
+      "file": "src/pages/ProjectDetailPage.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/pages/ResearchDetailPage.jsx",
+      "file": "src/pages/ResearchDetailPage.jsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/#work",
+      "line": 31,
+      "file": "src/pages/ResearchDetailPage.jsx"
+    },
+    {
+      "kind": "link",
+      "value": "/#work",
+      "line": 48,
+      "file": "src/pages/ResearchDetailPage.jsx"
+    },
+    {
+      "kind": "link",
+      "value": "/#work",
+      "line": 151,
+      "file": "src/pages/ResearchDetailPage.jsx"
+    }
+  ]
+}

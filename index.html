@@ -1,23 +1,54 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Aayush's portfolio showcasing projects, research, skills, and contact information." />
-    <meta name="keywords" content="Aayush, portfolio, web developer, projects, research, software engineer" />
-    <meta name="author" content="Aayush" />
+    <meta
+      name="description"
+      content="Aayush Chauhan, AI/ML and Backend Engineer at University of Delhi. Former Indian Navy Warship Design Bureau intern and Team India crew member at International Space Games 2026."
+    />
+    <meta
+      name="keywords"
+      content="Aayush Chauhan, AI, Machine Learning, Backend Engineer, PyTorch, FastAPI, University of Delhi, Warship Design Bureau, International Space Games"
+    />
+    <meta name="author" content="Aayush Chauhan" />
     <meta name="robots" content="index, follow" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Aayush's Portfolio" />
-    <meta property="og:description" content="Explore Aayush's projects, research work, and technical skills." />
+    <meta property="og:title" content="Aayush Chauhan | AI/ML & Software Engineer" />
+    <meta
+      property="og:description"
+      content="AI/ML and Backend Engineer building electromagnetic simulation ML models, computer vision pipelines, and RAG systems."
+    />
     <meta property="og:image" content="/img/logo.png" />
     <meta property="og:url" content="https://aayush-chauhan.vercel.app" />
-    <meta name="twitter:title" content="Aayush's Portfolio" />
-    <meta name="twitter:description" content="Explore Aayush's projects, research work, and technical skills." />
+    <meta name="twitter:title" content="Aayush Chauhan | AI/ML & Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="AI/ML and Backend Engineer building electromagnetic simulation ML models, computer vision pipelines, and RAG systems."
+    />
     <meta name="twitter:image" content="/img/logo.png" />
     <link rel="canonical" href="https://aayush-chauhan.vercel.app" />
     <link rel="icon" type="image/png" href="/img/logo.png" />
-    <title>Aayush's Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search).get('theme');
+          var saved = q === 'light' || q === 'dark' ? q : localStorage.getItem('portfolio-theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'light';
+          var root = document.documentElement;
+          root.dataset.theme = theme;
+          if (theme === 'dark') root.classList.add('dark');
+          else root.classList.remove('dark');
+        } catch (e) {}
+      })();
+    </script>
+    <title>Aayush Chauhan | AI/ML & Software Engineer</title>
   </head>
   <body>
     <div id="root"></div>

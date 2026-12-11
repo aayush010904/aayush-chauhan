@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Aayush Chauhan',
-  role: 'Undergraduate Engineer · AI/ML & Backend',
+  role: 'Undergraduate Engineer, AI/ML and Backend',
   greeting: 'Hello, I am',
   location: 'Delhi, India',
   summary:
@@ -10,8 +10,8 @@ export const profile = {
     {
       institution: 'Faculty of Technology, University of Delhi',
       degree: 'B.Tech in Electronics and Communication Engineering',
-      duration: '2023 — 2027',
-      highlights: 'Minor in AI/ML · CGPA: 8.10/10 · Coursework: Deep Learning, Signal & Image Processing, Data Analytics',
+      duration: '2023 - 2027',
+      highlights: 'Minor in AI/ML, 8.10/10 CGPA. Coursework in Deep Learning, Signal & Image Processing, and Data Analytics.',
     },
   ],
   experience: [
@@ -19,14 +19,14 @@ export const profile = {
       company: 'International Space Games (ISG) 2026, Team India',
       mark: 'ISG',
       logo: '/img/isg.svg',
-      role: 'Crew Member, Indian Team ',
+      role: 'Crew Member, Indian Team',
       location: 'Moscow, Russia',
-      duration: 'Oct–Nov 2026',
+      duration: 'Oct-Nov 2026',
       startDate: '2026-10-01',
-      impact: 'Represented India and the University of Delhi in a multinational simulated Mars expedition, contributing to engineering challenges for sustaining an extraterrestrial settlement.',
+      impact: 'Represented India and the University of Delhi in a multinational simulated Mars mission, working on engineering problems for an off-world habitat.',
       highlights: [
-        'Worked with multinational teams on engineering challenges for sustaining an extraterrestrial settlement.',
-        'Operated mission communication systems, ran engineering model experiments, analysed results, and wrote technical reports for mission research.',
+        'Worked with multinational teams on engineering problems for sustaining a simulated Mars settlement.',
+        'Operated mission communication systems, ran engineering model experiments, analyzed results, and wrote technical reports for mission research.',
       ],
       gallery: [
         { src: '/img/ISG1.jpeg', alt: 'Team India crew members at the International Space Games' },
@@ -42,11 +42,11 @@ export const profile = {
       location: 'Delhi, India',
       duration: 'Summer 2026',
       startDate: '2026-05-01',
-      impact: 'Built an automated electromagnetic simulation and RCS prediction workflow that sped up signature prediction by 50% and reduced experiment iteration time from days to hours.',
+      impact: 'Built an automated electromagnetic simulation and RCS prediction workflow that cut signature prediction time in half and shortened experiment runs from days to hours.',
       highlights: [
-        'Built an automated electromagnetic simulation pipeline with Python, NumPy, and CadQuery over 3D geometries to generate synthetic training datasets and remove manual data-extraction bottlenecks.',
-        'Trained Radar Cross Section (RCS) prediction models in PyTorch, speeding up signature prediction by 50% and cutting experiment iteration time from days to hours.',
-        'Visualized convergence across multi-architecture training logs with Matplotlib and Pandas, producing performance reports that guided senior researchers’ model-selection decisions.',
+        'Built an automated electromagnetic simulation pipeline with Python, NumPy, and CadQuery over 3D geometries to generate synthetic training data without manual extraction.',
+        'Trained Radar Cross Section (RCS) prediction models in PyTorch, cutting prediction time by 50% and bringing experiment runs down from days to hours.',
+        "Plotted convergence across multi-architecture training logs with Matplotlib and Pandas to help senior researchers pick the final model.",
       ],
     },
     {
@@ -57,7 +57,7 @@ export const profile = {
       location: 'India',
       duration: 'Summer 2024',
       startDate: '2024-06-01',
-      impact: 'Drove a 15% market penetration increase and 30% uplift in customer engagement by developing data-driven strategies and analyzing user feedback for the "Tobacco-Free India" initiative.',
+      impact: 'Raised market penetration by 15% and customer engagement by 30% by analyzing user feedback and shaping outreach for the "Tobacco-Free India" campaign.',
     },
   ],
   skills: [
@@ -100,10 +100,10 @@ export const profile = {
     ],
   },
   timeline: [
-    { year: '2023', title: 'Started Engineering Journey', description: 'Began B.Tech at University of Delhi, focused on electronics and software foundations.' },
-    { year: '2024', title: 'ML Specialization & Internship', description: 'Completed Stanford ML Specialization. Interned at Vectura Fertin Pharma. Won D3 Hackathon & HackLLM.' },
-    { year: '2025', title: 'Research & Deep Learning', description: 'Published AI/ML research. Built deep learning projects. Received the NITORI Scholarship.' },
-    { year: '2026', title: 'Applied ML & International Collaboration', description: 'Built electromagnetic signature prediction models during a Warship Design Bureau internship, then represented India and the University of Delhi at the International Space Games in Moscow.' },
+    { year: '2023', title: 'Started at University of Delhi', description: 'Began B.Tech in Electronics and Communication Engineering, building foundations in circuits and software.' },
+    { year: '2024', title: 'ML foundations and hackathons', description: 'Completed the Stanford ML Specialization, interned at Vectura Fertin Pharma, and won D3 Hackathon and HackLLM.' },
+    { year: '2025', title: 'Published research and deep learning', description: 'Published IEEE ML research, built deep learning systems, and received the NITORI Scholarship.' },
+    { year: '2026', title: 'Indian Navy internship and Moscow', description: 'Built electromagnetic signature prediction models at the Warship Design Bureau, then joined Team India at the International Space Games in Moscow.' },
   ],
   proficiency: [
     { name: 'Machine Learning', value: 88 },
@@ -114,7 +114,7 @@ export const profile = {
     { name: 'Backend Development', value: 72 },
   ],
   stats: [
-    { label: 'Projects Built', value: '5+' },
+    { label: 'Projects Built', value: '5' },
     { label: 'Hackathons Won', value: '2' },
     { label: 'CGPA', value: '8.10' },
   ],
@@ -136,57 +136,51 @@ export const projects = [
     year: 2025,
     featured: true,
     tech: ['PyTorch', 'Transformers', 'NLP', 'Game Theory'],
-    cover: '/img/betrayal1.png',
-    // cover: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=900&q=8',
+    cover: '/img/covers/betrayalnet.jpg',
     overview:
-      'A hybrid neural model for detecting deception in strategic multi-agent dialogue (Diplomacy), combining intent embeddings, power dynamics, and contextual lie detection.',
+      'A hybrid neural model that spots lies in Diplomacy game dialogue by combining intent embeddings, board power balance, and message context.',
     problem:
-      'Detecting deception in natural language is notoriously difficult — especially in strategic games where players actively craft misleading messages to gain an advantage.',
+      'Spotting deception in plain text is hard, especially in strategy games where players deliberately write convincing bluffs to gain ground.',
     solution:
-      'Designed a hybrid architecture fusing a fine-tuned BERT encoder with power-dynamic features and a game-theoretic intent classifier. Trained on the DIPLOMACY dataset with multi-task learning.',
+      'Combined a fine-tuned BERT encoder with board power features and a game-theoretic intent classifier, trained on the DIPLOMACY dataset using multi-task learning.',
     impact:
-      'Achieved Macro F1 of 0.5847, ranking competitively against published benchmarks. Model runs at sub-second inference for real-time analysis.',
+      'Reached 0.5847 Macro F1 on the DIPLOMACY benchmark with sub-second inference.',
     achievements: [
-      'Macro F1 score of 0.5847 on DIPLOMACY benchmark',
-      'Sub-second inference for real-time deception detection',
-      'Multi-task learning with intent + deception heads',
+      '0.5847 Macro F1 on the DIPLOMACY benchmark',
+      'Sub-second inference for live message scoring',
+      'Multi-task training with joint intent and deception heads',
     ],
     links: {
       github: 'https://github.com/aayush010904/BetrayalNet',
     },
-    gallery: [
-      '/img/betrayal2.png',
-    ],
+    gallery: [],
   },
   {
     id: 'prj-2',
     slug: 'sam-ai',
     title: 'SAM AI',
-    subtitle: 'Smart Shopping Assistant',
+    subtitle: 'Voice Shopping Assistant',
     year: 2025,
     featured: true,
     tech: ['Python', 'FastAPI', 'LLM', 'NLP', 'TTS/STT', 'Fuzzy Matching'],
-    cover: '/img/sam1.png',
-    // cover: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80',
+    cover: '/img/covers/sam-ai.jpg',
     overview:
-      'An AI-powered shopping assistant with real-time voice interaction, natural language product search, and conversational recommendations.',
+      'A voice shopping assistant with live speech input, natural language product search, and spoken recommendations.',
     problem:
-      'Online shoppers face decision fatigue and information overload when browsing large catalogs, leading to abandoned sessions and poor product discovery.',
+      'Browsing large online catalogs takes too many filters and clicks, so shoppers often give up before finding the right product.',
     solution:
-      'Built an end-to-end voice-enabled assistant using FastAPI, LLM-powered intent parsing, fuzzy product matching, and real-time TTS/STT for hands-free conversational shopping.',
+      'Built a FastAPI backend with LLM intent parsing, fuzzy product matching, and live speech-to-text and text-to-speech for hands-free catalog search.',
     impact:
-      'Delivered a seamless voice-first shopping experience with instant product recommendations and natural conversational flow.',
+      'Lets shoppers ask for items out loud and get matched product picks back in a single conversation.',
     achievements: [
-      'Voice-first interaction with real-time TTS/STT',
-      'LLM-powered intent classification and slot filling',
-      'Fuzzy matching for robust product search',
+      'Hands-free voice search with live TTS and STT',
+      'LLM intent classification and slot filling',
+      'Fuzzy matching for typo-tolerant catalog lookup',
     ],
     links: {
       github: 'https://github.com/codeitnav/Optium',
     },
-    gallery: [
-      '/img/sam2.png',
-    ],
+    gallery: [],
   },
   {
     id: 'prj-3',
@@ -196,85 +190,78 @@ export const projects = [
     year: 2025,
     featured: true,
     tech: ['PyTorch', 'TensorFlow', 'CNN', 'Vision Transformer'],
-    cover: '/img/haritax1.png',
-    // cover: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=80',
+    cover: '/img/covers/haritax.jpg',
     overview:
-      'A deep ensemble classifier combining CNN and Vision Transformer architectures for high-accuracy plant disease detection from leaf images.',
+      'A CNN and Vision Transformer ensemble that identifies plant diseases from leaf photos.',
     problem:
-      'Farmers in developing regions lack access to expert plant pathologists. Early detection of leaf diseases can prevent crop loss, but manual identification is slow and error-prone.',
+      'Farmers rarely have quick access to plant pathologists. Catching leaf diseases early prevents crop loss, while checking plants manually is slow and error prone.',
     solution:
-      'Engineered a deep ensemble of VGG16, ResNet50, ViT, and Swin Transformer trained on the PlantVillage dataset with data augmentation and weighted voting.',
+      'Trained an ensemble of VGG16, ResNet50, ViT, and Swin Transformer on the PlantVillage dataset with data augmentation and weighted voting.',
     impact:
-      'Achieved 99.76% classification accuracy, making it a reliable tool for real-world agricultural use.',
+      'Reached 99.76% classification accuracy on PlantVillage with an inference pipeline built for field use.',
     achievements: [
-      '99.76% accuracy on PlantVillage dataset',
-      'Deep ensemble: VGG16 + ResNet50 + ViT + Swin',
-      'Efficient inference pipeline for edge deployment',
+      '99.76% accuracy on the PlantVillage dataset',
+      'Weighted ensemble of VGG16, ResNet50, ViT, and Swin',
+      'Lightweight inference pipeline ready for edge devices',
     ],
     links: {
       github: 'https://github.com/aayush010904/HaritaX',
     },
-    gallery: [
-      '/img/haritax2.png',
-      
-    ],
+    gallery: [],
   },
   {
     id: 'prj-4',
     slug: 'saferoad-ai',
     title: 'Saferoad AI',
-    subtitle: 'Real-Time Accident Detection',
+    subtitle: 'Live Road Accident Detection',
     year: 2024,
     featured: true,
     tech: ['YOLOv8', 'OpenCV', 'Computer Vision', 'OLA Maps API'],
-    cover: '/img/saferoad1.png',
-    // cover: 'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?auto=format&fit=crop&w=900&q=80',
+    cover: '/img/covers/saferoad-ai.jpg',
     overview:
-      'A real-time crash detection system analyzing CCTV footage using YOLOv8 object detection with automated emergency alerting via the OLA Maps API.',
+      'A live crash detection pipeline that watches CCTV feeds with YOLOv8 and sends location-tagged alerts through the OLA Maps API.',
     problem:
-      'Traffic accidents often go undetected for critical minutes, especially on less-monitored stretches, delaying emergency response and costing lives.',
+      'Accidents on quieter stretches of road often go unnoticed for several minutes, delaying emergency responders when response time matters most.',
     solution:
-      'Developed a real-time video analysis pipeline using YOLOv8 for crash frame detection from CCTV feeds, integrated with OLA Maps API for instant location-aware emergency alerts.',
+      'Built a video analysis pipeline using YOLOv8 to flag crash frames from CCTV streams and trigger location alerts through the OLA Maps API.',
     impact:
-      'Enables sub-second accident detection from live CCTV streams, significantly reducing emergency response delay.',
+      'Flags crashes in under a second on live CCTV footage so emergency teams receive exact coordinates right away.',
     achievements: [
-      'Real-time crash detection from CCTV feeds',
-      'OLA Maps API integration for instant emergency alerts',
-      'Optimized YOLOv8 pipeline for low-latency inference',
+      'Sub-second crash detection on live CCTV streams',
+      'Automated location alerts via the OLA Maps API',
+      'Tuned YOLOv8 inference for low-latency video feeds',
     ],
     links: {
       github: 'https://github.com/aayush010904/SaferoadAI',
     },
-    gallery: [
-      '/img/saferoad2.png',
-    ],
+    gallery: [],
   },
   {
     id: 'prj-5',
     slug: 'idoc',
     title: 'iDoc',
-    subtitle: 'Intelligent Document Q&A System',
+    subtitle: 'Document Q&A System',
     year: 2025,
     featured: true,
     tech: ['FastAPI', 'Groq', 'Llama 3', 'Pinecone', 'SentenceTransformers'],
-    cover: '/img/idoc1.png',
+    cover: '/img/covers/idoc.jpg',
     overview:
-      'An LLM-powered document analysis system that processes PDF, Word, and email files, retrieves relevant passages with semantic search, and answers questions grounded in document content.',
+      'A document Q&A backend that reads PDF, Word, and email files, retrieves relevant passages by semantic search, and answers questions from the source text.',
     problem:
-      'Finding specific answers across long insurance, legal, HR, and compliance documents can be slow and difficult, especially when information is spread across different file formats.',
+      'Pulling specific answers out of long insurance, legal, HR, and compliance files is slow when records sit across different document formats.',
     solution:
-      'Built an asynchronous FastAPI pipeline for document download, format-specific text extraction, chunking, and embedding. The system stores vectors in Pinecone and uses Groq-hosted Llama 3 to answer questions from retrieved context, with bearer-token authentication.',
+      'Built an async FastAPI pipeline for downloading files, extracting text by format, chunking, and indexing 384-dimensional embeddings in Pinecone. Groq-hosted Llama 3 answers questions from retrieved passages behind bearer-token auth.',
     impact:
-      'Provides a single question-answering workflow for PDF, DOC/DOCX, and EML/MSG documents, with concurrent question processing and concise responses.',
+      'Handles PDF, DOC/DOCX, and EML/MSG files through one authenticated API with concurrent question processing.',
     achievements: [
-      'Multi-format document extraction for PDF, Word, and email files',
-      'Semantic retrieval with 384-dimensional SentenceTransformer embeddings and Pinecone',
-      'Async FastAPI question answering with authenticated API access',
+      'Format-specific extraction for PDF, Word, and email files',
+      'Semantic search using 384-dim SentenceTransformers and Pinecone',
+      'Async FastAPI endpoint with concurrent Q&A and token auth',
     ],
     links: {
-      github : 'https://github.com/aayush010904/rag-document-qa',
+      github: 'https://github.com/aayush010904/rag-document-qa',
     },
-    gallery: ['/img/idoc2.png'],
+    gallery: [],
   },
 ];
 
@@ -286,14 +273,14 @@ export const research = [
     year: 2025,
     featured: true,
     domain: ['AI', 'ML', 'Data Science'],
-    cover: '/img/spotify.png',
+    cover: '/img/covers/spotify-hits.jpg',
     abstract:
-      'Comprehensive analysis of 40,000+ Spotify tracks using PCA-derived audio features and ensemble classification to predict hit potential with high accuracy.',
+      'Analyzed over 40,000 Spotify tracks using PCA audio features and ensemble classifiers to predict whether a song will chart.',
     methodology:
-      'Extracted and engineered audio features from the Spotify API, applied PCA for dimensionality reduction, and trained Random Forest, Gradient Boosting, and SVM classifiers.',
+      'Pulled audio features from the Spotify API, reduced dimensions with PCA, and compared Random Forest, Gradient Boosting, and SVM classifiers.',
     results:
-      'Achieved 83.17% accuracy with Random Forest, successfully identifying key audio feature patterns that distinguish hit tracks.',
-    publication: 'IEEE Xplore - SMART Conference, 2025',
+      'Random Forest reached 83.17% accuracy and surfaced the audio feature combinations most closely tied to hit tracks.',
+    publication: 'IEEE Xplore, SMART Conference, 2025',
     links: {
       paper: 'https://doi.org/10.1109/SMART66937.2025.11389732',
       code: 'https://github.com/aayush010904/spotify_hits_predictor',
@@ -306,14 +293,14 @@ export const research = [
     year: 2026,
     featured: true,
     domain: ['AI', 'Deep Learning', 'Cybersecurity'],
-    cover: '/img/malware.png',
+    cover: '/img/covers/malware-dl.jpg',
     abstract:
-      'A book chapter exploring modern deep learning approaches for automated malware detection and classification, covering CNN, RNN, and hybrid architectures.',
+      'A book chapter covering deep learning approaches for malware detection and classification across CNN, RNN, and hybrid models.',
     methodology:
-      'Surveyed and benchmarked state-of-the-art deep learning architectures applied to static and dynamic malware analysis, including feature extraction from PE headers, API call sequences, and opcode graphs.',
+      'Reviewed and compared deep learning architectures for static and dynamic malware analysis, including features from PE headers, API call sequences, and opcode graphs.',
     results:
-      'Provided a comprehensive taxonomy of DL-based malware classifiers and identified directions for future research in adversarial robustness.',
-    publication: 'Book Chapter — Cybersecurity of Information Systems, 2026',
+      'Organized deep learning malware classifiers into a practical taxonomy and mapped open gaps in adversarial defense.',
+    publication: 'Book Chapter, Cybersecurity of Information Systems, 2026',
     links: {
       paper: 'https://doi.org/10.1515/9783112212158-005',
     },

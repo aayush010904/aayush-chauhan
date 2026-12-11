@@ -1,71 +1,30 @@
-import Sidebar from './Sidebar';
-import Topbar from './Topbar';
-import PlaybackBar from './PlaybackBar';
-import MobileNav from './MobileNav';
-import { useCallback, useRef, useState } from 'react';
+import Navbar from './Navbar';
+import Footer from './Footer';
+import ScrollProgress from '../ui/ScrollProgress';
+import AmbientParticles from '../ui/AmbientParticles';
+import CursorAura from '../ui/CursorAura';
+import ProgressiveScrollChrome from '../ui/ProgressiveScrollChrome';
 
 export default function AppShell({ children }) {
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
-  const mainRef = useRef(null);
-  const pullStateRef = useRef({
-    isArmed: false,
-    startY: 0,
-    deltaY: 0,
-  });
-
-  const handleTouchStart = useCallback((event) => {
-    if (window.innerWidth >= 768 || !mainRef.current) return;
-
-    const isAtTop = mainRef.current.scrollTop <= 0;
-    pullStateRef.current.isArmed = isAtTop;
-    pullStateRef.current.startY = event.touches[0]?.clientY ?? 0;
-    pullStateRef.current.deltaY = 0;
-  }, []);
-
-  const handleTouchMove = useCallback((event) => {
-    if (!pullStateRef.current.isArmed) return;
-
-    const currentY = event.touches[0]?.clientY ?? 0;
-    pullStateRef.current.deltaY = Math.max(0, currentY - pullStateRef.current.startY);
-  }, []);
-
-  const handleTouchEnd = useCallback(() => {
-    if (!pullStateRef.current.isArmed) return;
-
-    if (pullStateRef.current.deltaY > 96) {
-      window.location.reload();
-    }
-
-    pullStateRef.current.isArmed = false;
-    pullStateRef.current.startY = 0;
-    pullStateRef.current.deltaY = 0;
-  }, []);
-
   return (
-    <div className="h-[100dvh] bg-black text-white flex flex-col overflow-hidden">
-      {/* Main content area (sidebar + content) */}
-      <div className="flex flex-1 min-h-0 p-1.5 md:p-2 gap-1.5 md:gap-2">
-        <Sidebar
-          isCollapsed={isSidebarCollapsed}
-          onToggle={() => setIsSidebarCollapsed((previous) => !previous)}
-        />
-        <div className="flex-1 min-w-0 flex flex-col bg-base rounded-lg overflow-hidden shadow-inner-soft">
-          <Topbar />
-          <MobileNav />
-          <main
-            ref={mainRef}
-            onTouchStart={handleTouchStart}
-            onTouchMove={handleTouchMove}
-            onTouchEnd={handleTouchEnd}
-            className="flex-1 overflow-y-auto scroll-container scrollbar-thin px-3 md:px-6 pb-[calc(8.5rem+env(safe-area-inset-bottom))] md:pb-6 pt-1"
-          >
-            {children}
-          </main>
-        </div>
+    <div className="relative min-h-[100dvh] bg-canvas text-ink flex flex-col transition-colors duration-300">
+      <AmbientParticles />
+      <CursorAura />
+      <ScrollProgress />
+      <ProgressiveScrollChrome />
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:rounded-lg focus:bg-btnPrimary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-btnPrimaryFg"
+      >
+        Skip to content
+      </a>
+      <Navbar />
+      <main id="main-content" className="relative z-10 flex-1">
+        {children}
+      </main>
+      <div className="relative z-10">
+        <Footer />
       </div>
-      <div className="md:hidden h-[calc(4.5rem+env(safe-area-inset-bottom))] shrink-0" aria-hidden="true" />
-      {/* Fixed playback bar at bottom */}
-      <PlaybackBar />
     </div>
   );
 }
