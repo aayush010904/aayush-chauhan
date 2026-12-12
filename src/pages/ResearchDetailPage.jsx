@@ -12,8 +12,7 @@ import {
 import { research } from '../data/portfolioData';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
-import { MagicCard } from '../components/ui/MagicCard';
-import { AppleReveal } from '../components/ui/AppleReveal';
+import { Reveal } from '../components/ui/Reveal';
 
 export default function ResearchDetailPage() {
   const { slug } = useParams();
@@ -27,16 +26,16 @@ export default function ResearchDetailPage() {
 
   if (!item) {
     return (
-      <div className="mx-auto max-w-3xl px-5 sm:px-6 pt-28 pb-20">
-        <div className="editorial-card rounded-2xl p-10 text-center">
-          <h1 className="text-2xl font-bold text-ink">Publication not found</h1>
-          <p className="mt-2 text-sm text-inkMuted">
+      <div className="min-h-[70svh] bg-[#FBFBF9] mx-auto max-w-3xl px-5 sm:px-6 pt-28 pb-20">
+        <div className="rounded-2xl border border-[#E4E4E2] bg-[#FFFFFF] p-10 text-center">
+          <h1 className="font-serif text-3xl text-[#1D1D1F]">Publication not found</h1>
+          <p className="mt-2 text-sm text-[#6E6E73]">
             The research entry you requested does not exist.
           </p>
           <div className="mt-6">
             <Button as={Link} to="/#work" variant="primary">
               <ArrowLeft size={15} />
-              <span>Back to Research</span>
+              <span>Back to Work</span>
             </Button>
           </div>
         </div>
@@ -47,19 +46,19 @@ export default function ResearchDetailPage() {
   const otherPaper = research[(currentIndex + 1) % research.length];
 
   return (
-    <article className="pt-24 sm:pt-28 pb-14 px-5 sm:px-6 lg:px-8">
+    <article className="bg-[#FBFBF9] text-[#1D1D1F] pt-24 sm:pt-28 pb-16 px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
-        {/* Breadcrumb */}
+        {/* Back Breadcrumb */}
         <Link
-          to="/#work"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-inkMuted hover:text-ink transition-colors"
+          to="/research"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#E4E4E2] bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-medium text-[#6E6E73] hover:text-[#1D1D1F] hover:border-[#1D1D1F]/30 transition-colors"
         >
-          <ArrowLeft size={14} />
-          <span>Back to Projects &amp; Research</span>
+          <ArrowLeft size={13} />
+          <span>Back to Work</span>
         </Link>
 
-        {/* Compact Above-the-Fold Split Hero */}
-        <AppleReveal mode="blur" immediate className="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Split Hero */}
+        <Reveal immediate className="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           <div className="lg:col-span-6">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="accent">
@@ -69,11 +68,13 @@ export default function ResearchDetailPage() {
               <Badge variant="mono">{item.year}</Badge>
             </div>
 
-            <h1 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-[-0.035em] text-ink leading-[1.08]">
+            <h1 className="mt-3 font-serif text-3xl sm:text-5xl text-[#1D1D1F] leading-[1.06] tracking-tight">
               {item.title}
             </h1>
-            <p className="mt-2 font-mono text-xs sm:text-sm text-accent">{item.publication}</p>
-            <p className="mt-3 text-sm text-inkMuted leading-relaxed">{item.abstract}</p>
+            <p className="mt-2 font-mono text-xs sm:text-sm text-[#FF703A]">{item.publication}</p>
+            <p className="mt-3 text-sm sm:text-[15px] text-[#6E6E73] leading-relaxed">
+              {item.abstract}
+            </p>
 
             <div className="mt-4 flex flex-wrap gap-1.5">
               {item.domain.map((domain) => (
@@ -83,7 +84,7 @@ export default function ResearchDetailPage() {
               ))}
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center gap-2.5">
+            <div className="mt-6 flex flex-wrap items-center gap-2.5">
               {item.links?.paper && (
                 <Button
                   as="a"
@@ -116,69 +117,68 @@ export default function ResearchDetailPage() {
           </div>
 
           {item.cover && (
-            <div className="lg:col-span-6 editorial-card rounded-2xl overflow-hidden">
-              <div className="aspect-[16/9] bg-surfaceMuted overflow-hidden">
+            <div className="lg:col-span-6 rounded-2xl border border-[#E4E4E2] bg-[#FFFFFF] overflow-hidden">
+              <div className="aspect-[16/9] bg-[#F4F3EF] overflow-hidden">
                 <img src={item.cover} alt={item.title} className="h-full w-full object-cover" />
               </div>
             </div>
           )}
-        </AppleReveal>
+        </Reveal>
 
         {/* Methodology & Results */}
-        <AppleReveal mode="blur" immediate delay={0.08} className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="editorial-card rounded-2xl p-5">
-            <div className="inline-flex items-center gap-2 text-accent">
+        <Reveal delay={70} className="mt-7 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="rounded-2xl border border-[#E4E4E2] bg-[#FFFFFF] p-5">
+            <div className="inline-flex items-center gap-2 text-[#FF703A]">
               <FlaskConical size={15} />
-              <h2 className="text-sm font-bold text-ink">Methodology</h2>
+              <h2 className="text-sm font-semibold text-[#1D1D1F]">Methodology</h2>
             </div>
-            <p className="mt-2.5 text-[13px] sm:text-sm text-inkMuted leading-relaxed">
+            <p className="mt-2.5 text-[13px] sm:text-sm text-[#6E6E73] leading-relaxed">
               {item.methodology}
             </p>
           </div>
 
-          <div className="editorial-card rounded-2xl p-5">
-            <div className="inline-flex items-center gap-2 text-accent">
+          <div className="rounded-2xl border border-[#E4E4E2] bg-[#FFFFFF] p-5">
+            <div className="inline-flex items-center gap-2 text-[#FF703A]">
               <BarChart3 size={15} />
-              <h2 className="text-sm font-bold text-ink">Results</h2>
+              <h2 className="text-sm font-semibold text-[#1D1D1F]">Results</h2>
             </div>
-            <p className="mt-2.5 text-[13px] sm:text-sm text-inkMuted leading-relaxed">
+            <p className="mt-2.5 text-[13px] sm:text-sm text-[#6E6E73] leading-relaxed">
               {item.results}
             </p>
           </div>
-        </AppleReveal>
+        </Reveal>
 
         {/* Navigation to Other Paper */}
         {otherPaper && otherPaper.slug !== item.slug && (
           <nav
             aria-label="More research"
-            className="mt-6 pt-6 border-t border-line grid grid-cols-1 sm:grid-cols-2 gap-4"
+            className="mt-8 pt-6 border-t border-[#E4E4E2] grid grid-cols-1 sm:grid-cols-2 gap-4"
           >
-            <MagicCard>
-              <Link to="/#work" className="flex flex-col justify-between p-4 h-full group">
-                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-inkSubtle">
-                  <ArrowLeft size={13} />
-                  All work
-                </span>
-                <p className="mt-1.5 text-sm font-bold text-ink group-hover:text-accent transition-colors">
-                  Projects &amp; Publications
-                </p>
-              </Link>
-            </MagicCard>
+            <Link
+              to="/#work"
+              className="group rounded-2xl border border-[#E4E4E2] bg-[#FFFFFF] hover:border-[#1D1D1F]/30 p-5 flex flex-col justify-between transition-colors"
+            >
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#6E6E73]">
+                <ArrowLeft size={13} />
+                All work
+              </span>
+              <p className="mt-2 font-serif text-xl text-[#1D1D1F] group-hover:text-[#FF703A] transition-colors">
+                Projects &amp; Publications
+              </p>
+            </Link>
 
-            <MagicCard>
-              <Link
-                to={`/research/${otherPaper.slug}`}
-                className="flex flex-col justify-between p-4 h-full text-left sm:text-right group"
-              >
-                <span className="inline-flex items-center sm:justify-end gap-1.5 font-mono text-[11px] text-inkSubtle">
-                  Next publication
-                  <ArrowRight size={13} />
-                </span>
-                <p className="mt-1.5 text-sm font-bold text-ink group-hover:text-accent transition-colors">
-                  {otherPaper.title}
-                </p>
-              </Link>
-            </MagicCard>
+            <Link
+              to={`/research/${otherPaper.slug}`}
+              className="group rounded-2xl border border-[#E4E4E2] bg-[#FFFFFF] hover:border-[#1D1D1F]/30 p-5 flex flex-col justify-between text-left sm:text-right transition-colors"
+            >
+              <span className="inline-flex items-center sm:justify-end gap-1.5 font-mono text-xs text-[#6E6E73]">
+                Next publication
+                <ArrowRight size={13} />
+              </span>
+              <p className="mt-2 font-serif text-xl text-[#1D1D1F] group-hover:text-[#FF703A] transition-colors">
+                {otherPaper.title}
+              </p>
+            </Link>
           </nav>
         )}
       </div>

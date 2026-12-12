@@ -1,371 +1,321 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Briefcase,
-  FastForward,
-  FileText,
-  Github,
-  Linkedin,
-  Mail,
-  MapPin,
-} from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowRight, X } from 'lucide-react';
 import { profile } from '../../data/portfolioData';
-import { Button } from '../ui/Button';
-import { AppleReveal } from '../ui/AppleReveal';
-import { MaskedText } from '../ui/MaskedText';
+import { useMusicModal } from '../../context/MusicContext';
+import Reveal from '../ui/Reveal';
 import { cn } from '../../lib/utils';
 
-const NeuralSiliconDie = lazy(() => import('../three/NeuralSiliconDie'));
-
-const STORY_CHAPTERS = [
+const LAB_HOTSPOTS = [
   {
-    id: 'origin',
-    code: '01 / Origin',
-    headline: 'I grew up taking electronics apart to see how computers actually work.',
-    detail: 'B.Tech ECE with a Minor in AI/ML at University of Delhi (8.10 CGPA)',
-    range: [0.16, 0.23, 0.35, 0.42],
-    scrollTarget: 0.28,
-    label: 'Origin',
-    mobileLabel: 'Origin',
+    id: 'wdb',
+    left: '17%',
+    top: '70%',
+    label: 'Indian Navy WDB',
+    headline: 'PyTorch and CadQuery radar cross section prediction',
+    actionLabel: 'See Navy internship',
+    targetId: 'experience',
+    tooltipPosClass: 'left-0 top-full mt-3',
   },
   {
-    id: 'navy',
-    code: '02 / Defence R&D',
-    headline: 'At the Indian Navy Warship Design Bureau, simulation runs dropped from days to hours.',
-    detail: 'Python and CadQuery 3D pipelines paired with PyTorch RCS models (2x faster runs)',
-    range: [0.42, 0.49, 0.60, 0.66],
-    scrollTarget: 0.54,
-    label: 'Indian Navy',
-    mobileLabel: 'Navy',
+    id: 'ml',
+    left: '41%',
+    top: '43%',
+    label: 'PyTorch ML Lab',
+    headline: 'BetrayalNet deception model and HaritaX leaf classifier',
+    actionLabel: 'See selected work',
+    targetId: 'work',
+    tooltipPosClass: 'left-1/2 -translate-x-[68%] bottom-full mb-3',
   },
   {
-    id: 'mars',
-    code: '03 / Moscow',
-    headline: 'Next, I joined Team India in Moscow for a simulated Mars expedition.',
-    detail: 'International Space Games 2026: mission comms, hardware tests, and IEEE ML research',
-    range: [0.66, 0.72, 0.81, 0.86],
-    scrollTarget: 0.76,
-    label: 'ISG Moscow',
-    mobileLabel: 'ISG',
+    id: 'isg',
+    left: '64%',
+    top: '33%',
+    label: 'ISG 2026 Moscow',
+    headline: 'Team India Mars habitat simulation and mission comms',
+    actionLabel: 'See ISG mission',
+    targetId: 'experience',
+    tooltipPosClass: 'left-1/2 -translate-x-[32%] bottom-full mb-3',
   },
   {
-    id: 'portal',
-    code: '04 / Workspace',
-    headline: 'Here is the stack, code, and research behind those projects.',
-    detail: 'Skills, projects, published papers, and field experience',
-    range: [0.85, 0.89, 0.96, 1.0],
-    scrollTarget: 0.92,
-    label: 'Enter',
-    mobileLabel: 'Enter',
+    id: 'music',
+    left: '82%',
+    top: '63%',
+    label: 'Off-hours Music',
+    headline: 'Original singles, EP, and late-night synth sketches',
+    actionLabel: 'Open music drawer',
+    isMusic: true,
+    tooltipPosClass: 'right-0 top-full mt-3',
   },
 ];
 
-function StoryBeatOverlay({ chapter, scrollYProgress }) {
-  const [r0, r1, r2, r3] = chapter.range;
-  const opacity = useTransform(scrollYProgress, [r0, r1, r2, r3], [0, 1, 1, 0]);
-  const y = useTransform(scrollYProgress, [r0, r1, r2, r3], [22, 0, 0, -18]);
-  const filter = useTransform(
-    scrollYProgress,
-    [r0, r1, r2, r3],
-    ['blur(8px)', 'blur(0px)', 'blur(0px)', 'blur(8px)'],
-  );
-
-  return (
-    <motion.div
-      style={{ opacity, y, filter }}
-      className="pointer-events-none absolute inset-x-0 bottom-[66px] lg:bottom-[68px] z-40 flex justify-center px-4 sm:px-5"
-    >
-      <div className="w-full max-w-2xl rounded-2xl sm:rounded-3xl liquid-glass-pill bg-surface/88 dark:bg-surface/88 px-4 py-3.5 sm:px-8 sm:py-5 text-center">
-        <span className="font-mono text-xs font-semibold text-accent">{chapter.code}</span>
-        <p className="mt-1 sm:mt-1.5 text-base sm:text-xl lg:text-[22px] font-bold tracking-tight text-ink leading-snug">
-          {chapter.headline}
-        </p>
-        <p className="mt-1 sm:mt-1.5 font-mono text-xs text-inkMuted leading-relaxed">
-          {chapter.detail}
-        </p>
-      </div>
-    </motion.div>
-  );
-}
-
 export default function HeroSection() {
-  const trackRef = useRef(null);
-  const prefersReduced = useReducedMotion();
-  const [storyStage, setStoryStage] = useState(0);
-
-  const { scrollYProgress } = useScroll({
-    target: trackRef,
-    offset: ['start start', 'end end'],
-  });
-
-  const enableScrollStory = !prefersReduced;
+  const [hoveredHotspot, setHoveredHotspot] = useState(null);
+  const [tappedHotspot, setTappedHotspot] = useState(null);
+  const [allActive, setAllActive] = useState(false);
+  const { openMusicDrawer } = useMusicModal();
 
   useEffect(() => {
-    if (!enableScrollStory) {
-      setStoryStage(0);
-      return;
-    }
-    return scrollYProgress.on('change', (v) => {
-      if (v < 0.15) setStoryStage(0);
-      else if (v < 0.42) setStoryStage(1);
-      else if (v < 0.66) setStoryStage(2);
-      else if (v < 0.85) setStoryStage(3);
-      else setStoryStage(4);
-    });
-  }, [enableScrollStory, scrollYProgress]);
+    if (!allActive && !tappedHotspot && !hoveredHotspot) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape' && !document.querySelector('[role="dialog"]')) {
+        setAllActive(false);
+        setTappedHotspot(null);
+        setHoveredHotspot(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [allActive, tappedHotspot, hoveredHotspot]);
 
-  // Arrival headline & CTAs part gently with optical blur once story starts
-  const arrivalTopY = useTransform(scrollYProgress, [0, 0.17], [0, -36]);
-  const arrivalOpacity = useTransform(scrollYProgress, [0, 0.14], [1, 0]);
-  const arrivalBlur = useTransform(scrollYProgress, [0, 0.14], ['blur(0px)', 'blur(8px)']);
-  const arrivalBottomY = useTransform(scrollYProgress, [0, 0.16], [0, 32]);
+  function getScrollBehavior() {
+    if (typeof window === 'undefined') return 'auto';
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  }
 
-  // Full-bleed 3D canvas stays unclipped, then fades smoothly into Skills at the end
-  const stageOpacity = useTransform(scrollYProgress, [0, 0.9, 1], [1, 1, 0]);
-  const stageFilter = useTransform(
-    scrollYProgress,
-    [0, 0.89, 1],
-    ['blur(0px)', 'blur(0px)', 'blur(12px)'],
-  );
-
-  // Story HUD appears once scrolling enters Chapter 1
-  const hudOpacity = useTransform(scrollYProgress, [0.12, 0.18, 0.93, 0.99], [0, 1, 1, 0]);
-
-  function scrollToSection(id) {
+  function scrollToId(id) {
     const el = document.getElementById(id);
     if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top, behavior: 'smooth' });
+    el.scrollIntoView({ behavior: getScrollBehavior(), block: 'start' });
   }
 
-  function jumpToChapter(ratio) {
-    const el = trackRef.current;
-    if (!el || !enableScrollStory) return;
-    const scrollable = el.offsetHeight - window.innerHeight;
-    if (scrollable <= 20) return;
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top + scrollable * ratio, behavior: 'smooth' });
+  function handleExploreLab() {
+    setAllActive((prev) => {
+      const next = !prev;
+      if (next) {
+        setTappedHotspot(null);
+      }
+      return next;
+    });
+    const labEl = document.getElementById('hero-lab');
+    if (labEl) {
+      labEl.scrollIntoView({ behavior: getScrollBehavior(), block: 'center' });
+    }
   }
 
-  const arrivalInteractive = !enableScrollStory || storyStage === 0;
+  function handleHotspotAction(spot) {
+    if (spot.isMusic) {
+      openMusicDrawer();
+      return;
+    }
+    if (spot.targetId) {
+      scrollToId(spot.targetId);
+    }
+  }
+
+  const mobileVisibleSpots = allActive
+    ? LAB_HOTSPOTS
+    : tappedHotspot
+      ? LAB_HOTSPOTS.filter((spot) => spot.id === tappedHotspot)
+      : [];
 
   return (
     <section
       id="hero"
-      ref={trackRef}
-      className={prefersReduced ? 'relative' : 'relative h-[500svh] lg:h-[640svh]'}
+      className="relative h-[100dvh] min-h-[600px] flex flex-col justify-center overflow-x-clip pt-16 pb-4 sm:pt-20 sm:pb-6 px-4 sm:px-6 bg-gradient-to-b from-[#F6E7E0] via-[#FBFBF9] to-[#FBFBF9]"
     >
-      {/* Sticky Full-Viewport Center Stage across Mobile, Tablet, and Laptop */}
-      <div className="sticky top-0 h-[100svh] flex flex-col justify-between overflow-hidden pt-[100px] pb-4 md:pt-[84px] md:pb-5 px-4 sm:px-6 lg:px-8">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 hero-grid-bg" />
+      {/* Subtle morning sky & dawn atmospheric glow (pure gradient, zero blur) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_50%_at_82%_18%,rgba(228,238,242,0.85),transparent_70%),radial-gradient(ellipse_55%_45%_at_18%_22%,rgba(246,231,224,0.9),transparent_72%)]"
+      />
 
-        {/* Full-Viewport Unclipped 3D Portal Canvas (Shared Desktop & Mobile) */}
-        <motion.div
-          style={enableScrollStory ? { opacity: stageOpacity, filter: stageFilter } : undefined}
-          className="flex absolute inset-0 z-10 items-center justify-center"
-        >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute h-[320px] w-[320px] sm:h-[460px] sm:w-[460px] rounded-full studio-floor-glow blur-3xl opacity-90"
-          />
-          <Suspense
-            fallback={
-              <div className="h-full w-full grid place-items-center font-mono text-xs text-inkSubtle">
-                Loading 3D chip model...
-              </div>
-            }
-          >
-            <NeuralSiliconDie scrollProgress={scrollYProgress} className="h-full w-full" />
-          </Suspense>
-        </motion.div>
+      <div className="relative z-10 mx-auto w-full max-w-5xl text-center">
+        <Reveal immediate>
+          <h1 className="mx-auto max-w-3xl font-serif text-[2.15rem] sm:text-5xl lg:text-[3.75rem] leading-[1.03] tracking-[-0.025em] text-[#1D1D1F]">
+            I love making{' '}
+            <em className="italic font-normal text-[#8E8A86]">machines</em>
+            <br />
+            do the job for me.
+          </h1>
+        </Reveal>
 
-        {/* Top & Bottom Soft Gradient Scrims so text always reads crisply over the canvas */}
-        <motion.div
-          aria-hidden="true"
-          style={enableScrollStory ? { opacity: arrivalOpacity } : undefined}
-          className="pointer-events-none absolute inset-x-0 top-0 h-48 lg:h-52 z-[15] bg-gradient-to-b from-canvas via-canvas/85 to-transparent"
-        />
-        <motion.div
-          aria-hidden="true"
-          style={enableScrollStory ? { opacity: arrivalOpacity } : undefined}
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-52 lg:h-48 z-[15] bg-gradient-to-t from-canvas via-canvas/90 to-transparent"
-        />
+        <Reveal immediate delay={70}>
+          <p className="mx-auto mt-2.5 max-w-xl text-xs sm:text-sm leading-relaxed text-[#6E6E73]">
+            <span className="font-medium text-[#1D1D1F]">{profile.name}</span>, B.Tech ECE (AI/ML)
+            at the University of Delhi. Previously an intern at the Indian Navy Warship Design
+            Bureau and part of Team India at ISG 2026 in Moscow.
+          </p>
+        </Reveal>
 
-        {/* Arrival View Layout: Top Headline, Open Center for 3D Chip, Bottom Bio + CTAs */}
-        <div className="pointer-events-none relative z-20 mx-auto w-full max-w-5xl flex-1 flex flex-col items-center justify-between text-center">
-          {/* 1. Top Centered Headline */}
-          <motion.div
-            style={
-              enableScrollStory
-                ? { y: arrivalTopY, opacity: arrivalOpacity, filter: arrivalBlur }
-                : undefined
-            }
-            className={cn(
-              'flex flex-col items-center',
-              arrivalInteractive ? 'pointer-events-auto' : 'pointer-events-none',
-            )}
-          >
-            <AppleReveal mode="blur" immediate duration={0.45}>
-              <div className="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-full liquid-glass-pill px-3.5 sm:px-4 py-1.5 text-xs text-inkMuted">
-                <span className="inline-flex items-center gap-1.5 font-medium text-ink">
-                  <Briefcase size={12} className="text-accent shrink-0" />
-                  Open to AI/ML and SWE roles
-                </span>
-                <span className="inline-flex items-center gap-1 font-mono text-xs text-inkMuted">
-                  <MapPin size={12} className="text-accent shrink-0" />
-                  {profile.location}
-                </span>
-              </div>
-            </AppleReveal>
-
-            <MaskedText
-              as="h1"
-              immediate
-              delay={0.08}
-              lines={['Building ML models and backend systems.']}
-              className="mt-2.5 sm:mt-3 type-display font-extrabold text-ink max-w-4xl"
-            />
-          </motion.div>
-
-          {/* 2. Bottom Identity + Actions */}
-          <motion.div
-            style={
-              enableScrollStory
-                ? { y: arrivalBottomY, opacity: arrivalOpacity, filter: arrivalBlur }
-                : undefined
-            }
-            className={cn(
-              'flex flex-col items-center gap-2.5 sm:gap-3',
-              arrivalInteractive ? 'pointer-events-auto' : 'pointer-events-none',
-            )}
-          >
-            <AppleReveal mode="blur" immediate delay={0.14} duration={0.45}>
-              <p className="text-xs sm:text-sm lg:type-lead text-inkMuted max-w-2xl leading-relaxed">
-                <span className="font-semibold text-ink">{profile.name}</span>, B.Tech ECE (Minor in
-                AI/ML) at University of Delhi. Former Indian Navy WDB intern and Team India member
-                at ISG 2026 in Moscow.
-              </p>
-            </AppleReveal>
-
-            <AppleReveal mode="blur" immediate delay={0.2} duration={0.45} className="w-full sm:w-auto flex justify-center">
-              <div className="w-full max-w-[330px] sm:w-auto sm:max-w-none flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2 sm:gap-2.5">
-                <Button
-                  as="a"
-                  href={profile.contact.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  variant="primary"
-                  size="lg"
-                  className="w-full sm:w-auto sm:min-w-[225px] sm:px-7 h-11"
-                >
-                  <FileText size={16} />
-                  <span>View Resume (PDF)</span>
-                  <ArrowUpRight size={15} />
-                </Button>
-
-                <div className="flex items-center gap-2">
-                  <Button
-                    variant="secondary"
-                    size="lg"
-                    onClick={() => scrollToSection('contact')}
-                    className="liquid-glass-pill border-0 flex-1 sm:flex-initial h-10 sm:h-11 px-4 sm:px-5"
-                  >
-                    <Mail size={15} />
-                    <span>Contact Me</span>
-                  </Button>
-
-                  <a
-                    href={profile.contact.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="GitHub profile"
-                    title="GitHub: aayush010904"
-                    className="inline-flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl liquid-glass-pill text-inkMuted hover:text-ink transition-colors duration-200"
-                  >
-                    <Github size={17} />
-                  </a>
-                  <a
-                    href={profile.contact.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="LinkedIn profile"
-                    title="LinkedIn: aayushchauhan019"
-                    className="inline-flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl liquid-glass-pill text-inkMuted hover:text-ink transition-colors duration-200"
-                  >
-                    <Linkedin size={17} />
-                  </a>
-                </div>
-              </div>
-            </AppleReveal>
-
-            <div className="inline-flex items-center gap-2.5 sm:gap-3 text-xs font-mono text-inkSubtle">
-              <span className="hidden sm:inline">Drag the chip to inspect</span>
-              <button
-                type="button"
-                onClick={() => jumpToChapter(0.28)}
-                className="inline-flex items-center gap-1 text-accent hover:underline cursor-pointer"
-              >
-                <span>Scroll through the story</span>
-                <ArrowDown size={12} />
-              </button>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Synchronized Storytelling Beat Overlays (Desktop + Mobile Scroll Chapters 01-04) */}
-        {enableScrollStory && (
-          <div>
-            {STORY_CHAPTERS.map((chapter) => (
-              <StoryBeatOverlay
-                key={chapter.id}
-                chapter={chapter}
-                scrollYProgress={scrollYProgress}
-              />
-            ))}
-
-            {/* Bottom Story Progress Pill + Instant Skip Button */}
-            <motion.div
-              style={{ opacity: hudOpacity }}
+        <Reveal immediate delay={120}>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+            <button
+              type="button"
+              onClick={handleExploreLab}
+              aria-pressed={allActive}
               className={cn(
-                'absolute bottom-3.5 sm:bottom-4 inset-x-0 z-40 flex justify-center px-3 sm:px-5',
-                storyStage === 0 && 'pointer-events-none',
+                'inline-flex items-center justify-center rounded-full h-9 sm:h-10 px-4 sm:px-5 text-xs sm:text-sm font-medium transition-colors cursor-pointer shadow-sm active:scale-[0.98]',
+                allActive
+                  ? 'bg-[#FF703A] text-white hover:bg-[#E85D2A]'
+                  : 'bg-[#1D1D1F] text-[#FBFBF9] hover:bg-[#323236]',
               )}
             >
-              <div className="inline-flex items-center gap-1 sm:gap-2 rounded-full liquid-glass-pill px-2 sm:px-3 py-1.5 max-w-full overflow-x-auto no-scrollbar">
-                {STORY_CHAPTERS.map((ch, idx) => {
-                  const isActive = storyStage === idx + 1;
-                  return (
-                    <button
-                      key={ch.id}
-                      type="button"
-                      onClick={() => jumpToChapter(ch.scrollTarget)}
-                      className={cn(
-                        'rounded-full px-2 sm:px-2.5 py-1 font-mono text-xs transition-colors cursor-pointer shrink-0',
-                        isActive
-                          ? 'bg-accent text-white font-semibold'
-                          : 'text-inkMuted hover:text-ink',
-                      )}
-                    >
-                      <span className="sm:hidden">{ch.mobileLabel}</span>
-                      <span className="hidden sm:inline">{ch.label}</span>
-                    </button>
-                  );
-                })}
-                <span className="h-3.5 w-px bg-lineStrong mx-0.5 shrink-0" aria-hidden="true" />
-                <button
-                  type="button"
-                  onClick={() => scrollToSection('about')}
-                  className="inline-flex items-center gap-1 rounded-full px-2 sm:px-2.5 py-1 font-mono text-xs text-inkMuted hover:text-accent transition-colors cursor-pointer shrink-0"
-                >
-                  <span>Skip</span>
-                  <FastForward size={11} />
-                </button>
-              </div>
-            </motion.div>
+              {allActive ? 'Hide lab notes' : 'Explore the lab'}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => scrollToId('contact')}
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#1D1D1F]/15 bg-white/80 text-[#1D1D1F] h-9 sm:h-10 px-4 sm:px-5 text-xs sm:text-sm font-medium hover:bg-white hover:border-[#1D1D1F]/35 transition-colors cursor-pointer active:scale-[0.98]"
+            >
+              <span>Contact me</span>
+              <ArrowRight size={14} aria-hidden="true" />
+            </button>
           </div>
-        )}
+        </Reveal>
+
+        {/* Interactive Hand-Drawn Lab Desk */}
+        <Reveal immediate delay={180} className="mt-4 sm:mt-6">
+          <div
+            id="hero-lab"
+            className="relative mx-auto w-full max-w-3xl lg:max-w-[780px] h-[34dvh] sm:h-[42dvh] max-h-[390px] min-h-[210px]"
+          >
+            {/* Masked & rounded image layer (isolated from tooltips) */}
+            <div className="h-full w-full overflow-hidden rounded-3xl">
+              <img
+                src="/img/scenes/hero-lab.jpg"
+                alt="Hand-drawn illustration of an engineering desk with an oscilloscope and PCB rig, dual monitors with training curves, a Mars mission postcard, and a music corner with headphones and synth"
+                width={1440}
+                height={720}
+                className="h-full w-full object-cover scene-feather select-none"
+              />
+            </div>
+
+            {/* Unmasked sibling overlay for hover/focus hotspots & sm+ floating callouts */}
+            <div className="absolute inset-0 overflow-visible">
+              {LAB_HOTSPOTS.map((spot) => {
+                const isOpen = allActive || hoveredHotspot === spot.id || tappedHotspot === spot.id;
+                return (
+                  <div
+                    key={spot.id}
+                    style={{ left: spot.left, top: spot.top }}
+                    onMouseEnter={() => setHoveredHotspot(spot.id)}
+                    onMouseLeave={() =>
+                      setHoveredHotspot((prev) => (prev === spot.id ? null : prev))
+                    }
+                    className={cn('absolute', isOpen ? 'z-30' : 'z-20')}
+                  >
+                    <button
+                      type="button"
+                      onFocus={() => setHoveredHotspot(spot.id)}
+                      onBlur={() =>
+                        setHoveredHotspot((prev) => (prev === spot.id ? null : prev))
+                      }
+                      onClick={() =>
+                        setTappedHotspot((prev) => (prev === spot.id ? null : spot.id))
+                      }
+                      aria-label={`${spot.label}: ${spot.headline}`}
+                      aria-expanded={isOpen}
+                      className="h-11 w-11 -translate-x-1/2 -translate-y-1/2 rounded-full grid place-items-center cursor-pointer group focus-visible:ring-2 focus-visible:ring-[#FF703A] focus-visible:ring-offset-2"
+                    >
+                      <span
+                        className={cn(
+                          'h-3.5 w-3.5 rounded-full bg-[#FF703A] border-2 border-[#FBFBF9] transition-transform duration-200',
+                          isOpen
+                            ? 'scale-[1.18] shadow-[0_0_0_7px_rgba(255,112,58,0.42)]'
+                            : 'shadow-[0_0_0_5px_rgba(255,112,58,0.28)] group-hover:scale-110 group-hover:shadow-[0_0_0_7px_rgba(255,112,58,0.38)]',
+                        )}
+                      />
+                    </button>
+
+                    {/* Desktop/Tablet (sm+) floating callout card on hover or Explore all */}
+                    {isOpen && (
+                      <div
+                        role="status"
+                        className={cn(
+                          'hidden sm:block absolute w-60 rounded-2xl bg-[#0B1024]/95 backdrop-blur-md border border-white/15 p-3.5 text-left text-[#FBFBF9] shadow-[0_14px_34px_rgba(7,11,28,0.38)] transition-opacity duration-200',
+                          spot.tooltipPosClass,
+                        )}
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <span className="font-mono text-[11px] font-medium text-[#FF703A]">
+                            {spot.label}
+                          </span>
+                          {(tappedHotspot === spot.id || allActive) && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setTappedHotspot(null);
+                                if (allActive) setAllActive(false);
+                              }}
+                              aria-label="Close hotspot details"
+                              className="h-5 w-5 -mr-1 -mt-0.5 rounded-full grid place-items-center text-[#B8AFC4] hover:text-[#FBFBF9] hover:bg-white/10 transition-colors cursor-pointer"
+                            >
+                              <X size={12} aria-hidden="true" />
+                            </button>
+                          )}
+                        </div>
+                        <p className="mt-1 text-[13px] font-medium leading-snug text-[#FBFBF9]">
+                          {spot.headline}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => handleHotspotAction(spot)}
+                          className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#FF703A] hover:text-[#FF8D62] transition-colors cursor-pointer"
+                        >
+                          <span>{spot.actionLabel}</span>
+                          <ArrowRight size={11} aria-hidden="true" />
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Mobile (< 640px) dedicated non-clipping callout slot */}
+          <div className="sm:hidden mx-auto w-full max-w-4xl mt-3">
+            {mobileVisibleSpots.length > 0 ? (
+              <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-1 no-scrollbar">
+                {mobileVisibleSpots.map((spot) => (
+                  <div
+                    key={spot.id}
+                    role="status"
+                    className={cn(
+                      'rounded-2xl bg-[#0B1024]/95 border border-white/15 p-3.5 text-left text-[#FBFBF9] shadow-[0_12px_28px_rgba(7,11,28,0.28)]',
+                      mobileVisibleSpots.length > 1
+                        ? 'w-[78vw] max-w-[280px] shrink-0 snap-start'
+                        : 'w-full',
+                    )}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="font-mono text-[11px] font-medium text-[#FF703A]">
+                        {spot.label}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setTappedHotspot(null);
+                          setAllActive(false);
+                        }}
+                        aria-label="Close hotspot details"
+                        className="h-6 w-6 -mr-1 -mt-1 rounded-full grid place-items-center text-[#B8AFC4] hover:text-[#FBFBF9] hover:bg-white/10 transition-colors cursor-pointer"
+                      >
+                        <X size={13} aria-hidden="true" />
+                      </button>
+                    </div>
+                    <p className="mt-1 text-xs font-medium leading-snug text-[#FBFBF9]">
+                      {spot.headline}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => handleHotspotAction(spot)}
+                      className="mt-2.5 inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-[#FF703A] hover:bg-white/15 transition-colors cursor-pointer"
+                    >
+                      <span>{spot.actionLabel}</span>
+                      <ArrowRight size={11} aria-hidden="true" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="font-mono text-[11px] text-[#6E6E73]">
+                Tap a marker on the desk, or press Explore the lab
+              </p>
+            )}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

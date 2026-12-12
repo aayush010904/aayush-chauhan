@@ -3,20 +3,20 @@ import { cn } from '../../lib/utils';
 
 const VARIANT_CLASSES = {
   primary:
-    'bg-btnPrimary text-btnPrimaryFg hover:opacity-90 border border-transparent shadow-sm',
+    'bg-ink text-canvas hover:bg-[#323236] border border-transparent shadow-sm',
   accent:
     'bg-accent text-white hover:bg-accentHover border border-transparent shadow-sm',
   secondary:
-    'bg-surface text-ink border border-line hover:border-lineStrong hover:bg-surfaceMuted',
+    'bg-card text-ink border border-line hover:border-ink/30 hover:bg-[#F6F5F1]',
   ghost:
-    'bg-transparent text-inkMuted border border-transparent hover:text-ink hover:bg-surfaceMuted',
+    'bg-transparent text-inkMuted border border-transparent hover:text-ink hover:bg-ink/5',
 };
 
 const SIZE_CLASSES = {
-  sm: 'h-9 px-3.5 text-xs rounded-lg gap-1.5',
-  md: 'h-10 px-4 text-sm rounded-xl gap-2',
-  lg: 'h-11 px-5 text-sm rounded-xl gap-2',
-  icon: 'h-9 w-9 rounded-lg justify-center p-0',
+  sm: 'h-9 px-3.5 text-xs rounded-full gap-1.5',
+  md: 'h-10 px-4.5 text-sm rounded-full gap-2',
+  lg: 'h-11 px-5 text-sm rounded-full gap-2',
+  icon: 'h-9 w-9 rounded-full justify-center p-0',
 };
 
 export const Button = forwardRef(function Button(

@@ -6,7 +6,7 @@ export default function Gallery({ images }) {
       {images.map((image, index) => (
         <figure
           key={image}
-          className="rounded-2xl overflow-hidden border border-line bg-surface aspect-[16/10]"
+          className="rounded-2xl overflow-hidden border border-[#E4E4E2] bg-[#FFFFFF] aspect-[16/10]"
         >
           <img
             src={image}

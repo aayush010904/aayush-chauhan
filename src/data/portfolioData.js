@@ -311,14 +311,14 @@ export const tracks = [
   {
     id: 'trk-1',
     title: 'Latest Single',
-    description: 'My newest release — give it a spin.',
+    description: 'My newest release, give it a spin.',
     spotifyUri: 'https://open.spotify.com/embed/track/41pIXZxFAghGAwunrizgky?utm_source=generator&theme=0',
     type: 'track',
   },
   {
     id: 'trk-2',
     title: 'Latest EP',
-    description: 'My latest album / EP — a full body of work.',
+    description: 'My latest EP, a full body of work.',
     spotifyUri: 'https://open.spotify.com/embed/album/5Tj54ncAzhxNDgMy43J7zU?utm_source=generator&theme=0',
     type: 'album',
   },
