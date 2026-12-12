@@ -24,7 +24,7 @@ export default function AboutSection() {
         background:
           'linear-gradient(to bottom, #F5F6F8 0%, #FBFBF9 30%, #EAEEF5 72%, #9FAAC6 100%)',
       }}
-      className="relative min-h-[100dvh] flex flex-col justify-center pt-20 pb-12 sm:pt-20 sm:pb-14 px-4 sm:px-6"
+      className="relative min-h-[100svh] flex flex-col justify-center pt-20 pb-12 sm:pt-20 sm:pb-14 px-4 sm:px-6"
     >
       <div className="mx-auto w-full max-w-6xl space-y-5 sm:space-y-6">
         {/* Top Editorial Intro: Bio + Portrait & Education Card */}

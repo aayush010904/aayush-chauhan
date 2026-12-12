@@ -88,7 +88,11 @@ export default function HeroSection() {
     });
     const labEl = document.getElementById('hero-lab');
     if (labEl) {
-      labEl.scrollIntoView({ behavior: getScrollBehavior(), block: 'center' });
+      const rect = labEl.getBoundingClientRect();
+      const isComfortablyInView = rect.top >= 48 && rect.bottom <= window.innerHeight - 80;
+      if (!isComfortablyInView) {
+        labEl.scrollIntoView({ behavior: getScrollBehavior(), block: 'center' });
+      }
     }
   }
 
@@ -111,7 +115,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative h-[100dvh] min-h-[600px] flex flex-col justify-center overflow-x-clip pt-16 pb-4 sm:pt-20 sm:pb-6 px-4 sm:px-6 bg-gradient-to-b from-[#F6E7E0] via-[#FBFBF9] to-[#FBFBF9]"
+      className="relative min-h-[100svh] flex flex-col justify-center overflow-x-clip pt-16 pb-6 sm:pt-20 sm:pb-6 px-4 sm:px-6 bg-gradient-to-b from-[#F6E7E0] via-[#FBFBF9] to-[#FBFBF9]"
     >
       {/* Subtle morning sky & dawn atmospheric glow (pure gradient, zero blur) */}
       <div
@@ -168,7 +172,7 @@ export default function HeroSection() {
         <Reveal immediate delay={180} className="mt-4 sm:mt-6">
           <div
             id="hero-lab"
-            className="relative mx-auto w-full max-w-3xl lg:max-w-[780px] h-[34dvh] sm:h-[42dvh] max-h-[390px] min-h-[210px]"
+            className="relative mx-auto w-full max-w-3xl lg:max-w-[780px] h-[34svh] sm:h-[42svh] max-h-[390px] min-h-[210px]"
           >
             {/* Masked & rounded image layer (isolated from tooltips) */}
             <div className="h-full w-full overflow-hidden rounded-3xl">
@@ -189,10 +193,14 @@ export default function HeroSection() {
                   <div
                     key={spot.id}
                     style={{ left: spot.left, top: spot.top }}
-                    onMouseEnter={() => setHoveredHotspot(spot.id)}
-                    onMouseLeave={() =>
-                      setHoveredHotspot((prev) => (prev === spot.id ? null : prev))
-                    }
+                    onPointerEnter={(e) => {
+                      if (e.pointerType === 'mouse') setHoveredHotspot(spot.id);
+                    }}
+                    onPointerLeave={(e) => {
+                      if (e.pointerType === 'mouse') {
+                        setHoveredHotspot((prev) => (prev === spot.id ? null : prev));
+                      }
+                    }}
                     className={cn('absolute', isOpen ? 'z-30' : 'z-20')}
                   >
                     <button
@@ -206,11 +214,11 @@ export default function HeroSection() {
                       }
                       aria-label={`${spot.label}: ${spot.headline}`}
                       aria-expanded={isOpen}
-                      className="h-11 w-11 -translate-x-1/2 -translate-y-1/2 rounded-full grid place-items-center cursor-pointer group focus-visible:ring-2 focus-visible:ring-[#FF703A] focus-visible:ring-offset-2"
+                      className="h-11 w-11 -translate-x-1/2 -translate-y-1/2 rounded-full grid place-items-center cursor-pointer group focus-visible:ring-2 focus-visible:ring-[#FF703A] focus-visible:ring-offset-2 touch-manipulation"
                     >
                       <span
                         className={cn(
-                          'h-3.5 w-3.5 rounded-full bg-[#FF703A] border-2 border-[#FBFBF9] transition-transform duration-200',
+                          'h-3.5 w-3.5 rounded-full bg-[#FF703A] border-2 border-[#FBFBF9] transition-transform duration-200 will-change-transform',
                           isOpen
                             ? 'scale-[1.18] shadow-[0_0_0_7px_rgba(255,112,58,0.42)]'
                             : 'shadow-[0_0_0_5px_rgba(255,112,58,0.28)] group-hover:scale-110 group-hover:shadow-[0_0_0_7px_rgba(255,112,58,0.38)]',
@@ -219,101 +227,117 @@ export default function HeroSection() {
                     </button>
 
                     {/* Desktop/Tablet (sm+) floating callout card on hover or Explore all */}
-                    {isOpen && (
-                      <div
-                        role="status"
-                        className={cn(
-                          'hidden sm:block absolute w-60 rounded-2xl bg-[#0B1024]/95 backdrop-blur-md border border-white/15 p-3.5 text-left text-[#FBFBF9] shadow-[0_14px_34px_rgba(7,11,28,0.38)] transition-opacity duration-200',
-                          spot.tooltipPosClass,
+                    <div
+                      role="status"
+                      aria-hidden={!isOpen}
+                      className={cn(
+                        'hidden sm:block absolute w-60 rounded-2xl bg-[#0B1024]/95 backdrop-blur-md border border-white/15 p-3.5 text-left text-[#FBFBF9] shadow-[0_14px_34px_rgba(7,11,28,0.38)] transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[opacity,transform]',
+                        isOpen
+                          ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto'
+                          : 'opacity-0 translate-y-1.5 scale-[0.97] pointer-events-none',
+                        spot.tooltipPosClass,
+                      )}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <span className="font-mono text-[11px] font-medium text-[#FF703A]">
+                          {spot.label}
+                        </span>
+                        {(tappedHotspot === spot.id || allActive) && (
+                          <button
+                            type="button"
+                            tabIndex={isOpen ? 0 : -1}
+                            onClick={() => {
+                              setTappedHotspot(null);
+                              if (allActive) setAllActive(false);
+                            }}
+                            aria-label="Close hotspot details"
+                            className="h-5 w-5 -mr-1 -mt-0.5 rounded-full grid place-items-center text-[#B8AFC4] hover:text-[#FBFBF9] hover:bg-white/10 transition-colors cursor-pointer"
+                          >
+                            <X size={12} aria-hidden="true" />
+                          </button>
                         )}
-                      >
-                        <div className="flex items-start justify-between gap-2">
-                          <span className="font-mono text-[11px] font-medium text-[#FF703A]">
-                            {spot.label}
-                          </span>
-                          {(tappedHotspot === spot.id || allActive) && (
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setTappedHotspot(null);
-                                if (allActive) setAllActive(false);
-                              }}
-                              aria-label="Close hotspot details"
-                              className="h-5 w-5 -mr-1 -mt-0.5 rounded-full grid place-items-center text-[#B8AFC4] hover:text-[#FBFBF9] hover:bg-white/10 transition-colors cursor-pointer"
-                            >
-                              <X size={12} aria-hidden="true" />
-                            </button>
-                          )}
-                        </div>
-                        <p className="mt-1 text-[13px] font-medium leading-snug text-[#FBFBF9]">
-                          {spot.headline}
-                        </p>
-                        <button
-                          type="button"
-                          onClick={() => handleHotspotAction(spot)}
-                          className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#FF703A] hover:text-[#FF8D62] transition-colors cursor-pointer"
-                        >
-                          <span>{spot.actionLabel}</span>
-                          <ArrowRight size={11} aria-hidden="true" />
-                        </button>
                       </div>
-                    )}
+                      <p className="mt-1 text-[13px] font-medium leading-snug text-[#FBFBF9]">
+                        {spot.headline}
+                      </p>
+                      <button
+                        type="button"
+                        tabIndex={isOpen ? 0 : -1}
+                        onClick={() => handleHotspotAction(spot)}
+                        className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#FF703A] hover:text-[#FF8D62] transition-colors cursor-pointer"
+                      >
+                        <span>{spot.actionLabel}</span>
+                        <ArrowRight size={11} aria-hidden="true" />
+                      </button>
+                    </div>
                   </div>
                 );
               })}
             </div>
           </div>
 
-          {/* Mobile (< 640px) dedicated non-clipping callout slot */}
+          {/* Mobile (< 640px) dedicated smooth callout slot */}
           <div className="sm:hidden mx-auto w-full max-w-4xl mt-3">
-            {mobileVisibleSpots.length > 0 ? (
-              <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-1 no-scrollbar">
-                {mobileVisibleSpots.map((spot) => (
-                  <div
-                    key={spot.id}
-                    role="status"
-                    className={cn(
-                      'rounded-2xl bg-[#0B1024]/95 border border-white/15 p-3.5 text-left text-[#FBFBF9] shadow-[0_12px_28px_rgba(7,11,28,0.28)]',
-                      mobileVisibleSpots.length > 1
-                        ? 'w-[78vw] max-w-[280px] shrink-0 snap-start'
-                        : 'w-full',
-                    )}
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <span className="font-mono text-[11px] font-medium text-[#FF703A]">
-                        {spot.label}
-                      </span>
+            <div
+              className={cn(
+                'accordion-grid',
+                mobileVisibleSpots.length > 0 && 'accordion-open',
+              )}
+            >
+              <div className="accordion-inner">
+                <div className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth gap-3 pb-1 no-scrollbar">
+                  {mobileVisibleSpots.map((spot) => (
+                    <div
+                      key={spot.id}
+                      role="status"
+                      className={cn(
+                        'rounded-2xl bg-[#0B1024]/95 border border-white/15 p-3.5 text-left text-[#FBFBF9] shadow-[0_12px_28px_rgba(7,11,28,0.28)] transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]',
+                        mobileVisibleSpots.length > 1
+                          ? 'w-[78vw] max-w-[280px] shrink-0 snap-start'
+                          : 'w-full',
+                      )}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <span className="font-mono text-[11px] font-medium text-[#FF703A]">
+                          {spot.label}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setTappedHotspot(null);
+                            setAllActive(false);
+                          }}
+                          aria-label="Close hotspot details"
+                          className="h-7 w-7 -mr-1.5 -mt-1.5 rounded-full grid place-items-center text-[#B8AFC4] hover:text-[#FBFBF9] hover:bg-white/10 transition-colors cursor-pointer touch-manipulation"
+                        >
+                          <X size={13} aria-hidden="true" />
+                        </button>
+                      </div>
+                      <p className="mt-1 text-xs font-medium leading-snug text-[#FBFBF9]">
+                        {spot.headline}
+                      </p>
                       <button
                         type="button"
-                        onClick={() => {
-                          setTappedHotspot(null);
-                          setAllActive(false);
-                        }}
-                        aria-label="Close hotspot details"
-                        className="h-6 w-6 -mr-1 -mt-1 rounded-full grid place-items-center text-[#B8AFC4] hover:text-[#FBFBF9] hover:bg-white/10 transition-colors cursor-pointer"
+                        onClick={() => handleHotspotAction(spot)}
+                        className="mt-2.5 inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-[#FF703A] hover:bg-white/15 transition-colors cursor-pointer touch-manipulation"
                       >
-                        <X size={13} aria-hidden="true" />
+                        <span>{spot.actionLabel}</span>
+                        <ArrowRight size={11} aria-hidden="true" />
                       </button>
                     </div>
-                    <p className="mt-1 text-xs font-medium leading-snug text-[#FBFBF9]">
-                      {spot.headline}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => handleHotspotAction(spot)}
-                      className="mt-2.5 inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-[#FF703A] hover:bg-white/15 transition-colors cursor-pointer"
-                    >
-                      <span>{spot.actionLabel}</span>
-                      <ArrowRight size={11} aria-hidden="true" />
-                    </button>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-            ) : (
-              <p className="font-mono text-[11px] text-[#6E6E73]">
-                Tap a marker on the desk, or press Explore the lab
-              </p>
-            )}
+            </div>
+
+            <p
+              className={cn(
+                'font-mono text-[11px] text-[#6E6E73] transition-opacity duration-200',
+                mobileVisibleSpots.length > 0 ? 'opacity-0 h-0 overflow-hidden' : 'opacity-100',
+              )}
+            >
+              Tap a marker on the desk, or press Explore the lab
+            </p>
           </div>
         </Reveal>
       </div>

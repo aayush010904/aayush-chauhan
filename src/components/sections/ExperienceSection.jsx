@@ -63,7 +63,7 @@ export default function ExperienceSection() {
         background:
           'linear-gradient(to bottom, #9FAAC6 0%, #636F92 8%, #2E3758 18%, #101733 30%, #070B1C 44%, #070B1C 100%)',
       }}
-      className="relative min-h-[100dvh] flex flex-col justify-center text-[#FBFBF9] pt-20 pb-12 sm:pt-22 sm:pb-14 px-4 sm:px-6 lg:px-8"
+      className="relative min-h-[100svh] flex flex-col justify-center text-[#FBFBF9] pt-20 pb-12 sm:pt-22 sm:pb-14 px-4 sm:px-6 lg:px-8"
     >
       <div className="relative mx-auto w-full max-w-7xl">
         {/* Centered Section Header */}

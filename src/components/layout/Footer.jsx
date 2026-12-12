@@ -1,4 +1,5 @@
 import { ArrowUp, Headphones } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
 import { useMusicModal } from '../../context/MusicContext';
 
 function PixelSparkIcon() {
@@ -26,6 +27,9 @@ function PixelSparkIcon() {
 
 export default function Footer() {
   const { openMusicDrawer } = useMusicModal();
+  const location = useLocation();
+  const isDetailPage =
+    location.pathname.startsWith('/projects/') || location.pathname.startsWith('/research/');
 
   function scrollToLab() {
     const prefersReduced =
@@ -35,7 +39,13 @@ export default function Footer() {
   }
 
   return (
-    <footer className="relative z-20 -mt-16 bg-gradient-to-b from-transparent via-[#121420]/70 to-[#121420]/95 text-[#FBFBF9]">
+    <footer
+      className={
+        isDetailPage
+          ? 'relative z-20 bg-[#121420] text-[#FBFBF9]'
+          : 'absolute bottom-0 inset-x-0 z-20 bg-gradient-to-b from-transparent via-[#121420]/55 to-[#121420]/90 text-[#FBFBF9]'
+      }
+    >
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8 pt-6 pb-4 flex flex-col md:flex-row items-center justify-between gap-3">
         {/* Left: Spark mark + human credit */}
         <div className="inline-flex items-center gap-2 text-xs text-[#E4E2EC]">

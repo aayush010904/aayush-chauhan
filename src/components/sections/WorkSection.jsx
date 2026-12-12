@@ -117,7 +117,7 @@ export default function WorkSection() {
   return (
     <section
       id="work"
-      className="relative min-h-[100dvh] flex flex-col justify-center bg-gradient-to-b from-[#FBFBF9] via-[#FBFBF9] to-[#F5F6F8] pt-20 pb-10 sm:pt-20 sm:pb-12 px-4 sm:px-6"
+      className="relative min-h-[100svh] flex flex-col justify-center bg-gradient-to-b from-[#FBFBF9] via-[#FBFBF9] to-[#F5F6F8] pt-20 pb-10 sm:pt-20 sm:pb-12 px-4 sm:px-6"
     >
       <div className="mx-auto w-full max-w-6xl">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">

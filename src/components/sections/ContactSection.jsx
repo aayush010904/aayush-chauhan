@@ -122,7 +122,7 @@ export default function ContactSection() {
         background:
           'linear-gradient(to bottom, #070B1C 0%, #191E3B 20%, #444369 44%, #8E87A6 68%, #B8AFC4 84%, #F6E7E0 100%)',
       }}
-      className="relative min-h-[100dvh] flex flex-col justify-center overflow-hidden pt-20 sm:pt-20 pb-28 sm:pb-36 lg:pb-40 px-4 sm:px-6 lg:px-8"
+      className="relative min-h-[100svh] flex flex-col justify-center overflow-hidden pt-20 sm:pt-20 pb-44 sm:pb-32 lg:pb-32 px-4 sm:px-6 lg:px-8"
     >
       {/* Feathered Hand-Drawn Dusk Horizon Anchored Along Bottom Edge */}
       <div
@@ -132,7 +132,7 @@ export default function ContactSection() {
         <img
           src="/img/scenes/dusk-rooftop.jpg"
           alt=""
-          className="w-full min-w-[760px] max-w-none sm:min-w-0 h-[240px] sm:h-[360px] lg:h-[430px] object-cover object-[50%_58%] scene-feather-top opacity-90"
+          className="w-full min-w-[760px] max-w-none sm:min-w-0 h-[280px] sm:h-[360px] lg:h-[430px] object-cover object-[50%_58%] scene-feather-top opacity-90"
         />
       </div>
 
