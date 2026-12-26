@@ -1,61 +1,30 @@
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { MusicProvider } from './context/MusicContext';
-import AppShell from './components/layout/AppShell';
-import PageWrapper from './components/animation/PageWrapper';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import { ThemeProvider } from './context/ThemeContext';
+import M3Shell from './components/layout/M3Shell';
 import ScrollToTop from './components/ScrollToTop';
-import MusicDrawer from './components/shared/MusicDrawer';
 import HomePage from './pages/HomePage';
+import ProjectsPage from './pages/ProjectsPage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
-import ResearchDetailPage from './pages/ResearchDetailPage';
-
-function AppRoutes() {
-  const location = useLocation();
-  const routeKey =
-    location.pathname.startsWith('/projects/') || location.pathname.startsWith('/research/')
-      ? location.pathname
-      : 'home-shell';
-
-  return (
-    <>
-      <ScrollToTop />
-      <Routes location={location} key={routeKey}>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/home" element={<HomePage />} />
-        <Route path="/about" element={<HomePage />} />
-        <Route path="/projects" element={<HomePage />} />
-        <Route path="/experience" element={<HomePage />} />
-        <Route path="/research" element={<HomePage />} />
-        <Route path="/contact" element={<HomePage />} />
-        <Route path="/other-side" element={<HomePage />} />
-        <Route
-          path="/projects/:slug"
-          element={
-            <PageWrapper>
-              <ProjectDetailPage />
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/research/:slug"
-          element={
-            <PageWrapper>
-              <ResearchDetailPage />
-            </PageWrapper>
-          }
-        />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </>
-  );
-}
+import ExperiencePage from './pages/ExperiencePage';
+import ContactPage from './pages/ContactPage';
 
 export default function App() {
   return (
-    <MusicProvider>
-      <AppShell>
-        <AppRoutes />
-      </AppShell>
-      <MusicDrawer />
-    </MusicProvider>
+    <ThemeProvider>
+      <ScrollToTop />
+      <M3Shell>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/home" element={<Navigate to="/" replace />} />
+          <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+          <Route path="/experience" element={<ExperiencePage />} />
+          <Route path="/research" element={<Navigate to="/experience" replace />} />
+          <Route path="/research/:slug" element={<Navigate to="/experience" replace />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </M3Shell>
+    </ThemeProvider>
   );
 }

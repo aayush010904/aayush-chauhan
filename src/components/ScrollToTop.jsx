@@ -6,14 +6,7 @@ export default function ScrollToTop() {
 
   useEffect(() => {
     if (hash) return;
-    if (pathname.startsWith('/projects/') || pathname.startsWith('/research/')) {
-      document.body.style.overflow = '';
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      const raf = window.requestAnimationFrame(() => {
-        window.scrollTo({ top: 0, behavior: 'instant' });
-      });
-      return () => window.cancelAnimationFrame(raf);
-    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [pathname, hash]);
 
   return null;

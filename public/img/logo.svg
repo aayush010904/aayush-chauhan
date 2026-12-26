@@ -1,21 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 24 24" fill="none">
-  <rect width="24" height="24" rx="6" fill="#070B1C" />
-  <rect x="0.25" y="0.25" width="23.5" height="23.5" rx="5.75" stroke="#FBFBF9" stroke-opacity="0.12" stroke-width="0.5" />
-  <g transform="translate(3.5 4)" shape-rendering="crispEdges">
-    <rect x="4" y="2" width="6" height="1" fill="#FBFBF9" />
-    <rect x="3" y="3" width="1" height="1" fill="#FBFBF9" />
-    <rect x="10" y="3" width="1" height="1" fill="#FBFBF9" />
-    <rect x="2" y="4" width="1" height="9" fill="#FBFBF9" />
-    <rect x="11" y="4" width="1" height="9" fill="#FBFBF9" />
-    <rect x="5" y="6" width="1" height="2" fill="#FBFBF9" />
-    <rect x="8" y="6" width="1" height="2" fill="#FBFBF9" />
-    <rect x="3" y="13" width="1" height="1" fill="#FBFBF9" />
-    <rect x="5" y="12" width="1" height="1" fill="#FBFBF9" />
-    <rect x="6" y="13" width="2" height="1" fill="#FBFBF9" />
-    <rect x="8" y="12" width="1" height="1" fill="#FBFBF9" />
-    <rect x="10" y="13" width="1" height="1" fill="#FBFBF9" />
-    <rect x="13" y="2" width="1" height="1" fill="#FF703A" />
-    <rect x="12" y="3" width="3" height="1" fill="#FF703A" />
-    <rect x="13" y="4" width="1" height="1" fill="#FF703A" />
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="AC">
+  <circle cx="32" cy="32" r="32" fill="#D3E3FD" />
+  <text
+    x="32"
+    y="32"
+    dy="0.35em"
+    text-anchor="middle"
+    fill="#041E49"
+    font-family="'Google Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    font-size="24"
+    font-weight="500"
+    letter-spacing="0.2px"
+  >AC</text>
 </svg>

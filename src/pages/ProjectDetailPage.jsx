@@ -1,260 +1,374 @@
-import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  BarChart3,
-  CheckCircle2,
-  Github,
-  Layers,
-  Target,
-} from 'lucide-react';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { projects } from '../data/portfolioData';
-import { Badge } from '../components/ui/Badge';
-import { Button } from '../components/ui/Button';
-import { Reveal } from '../components/ui/Reveal';
-import Gallery from '../components/shared/Gallery';
+
+function DiagramNode({ title, detail, emphasis }) {
+  const toneClass =
+    emphasis === 'primary'
+      ? 'bg-primary dark:bg-dark-primary text-on-primary dark:text-dark-on-primary'
+      : emphasis === 'surface'
+      ? 'bg-surface-container dark:bg-dark-surface-container text-on-surface dark:text-dark-on-surface'
+      : 'bg-primary-container dark:bg-dark-primary-container text-on-primary-container dark:text-dark-on-primary-container';
+
+  return (
+    <div className={`${toneClass} rounded-lg p-gutter-md flex flex-col gap-gutter-xs`}>
+      <span className="font-mono text-mono-metric">{title}</span>
+      <span className="font-body text-body-md">{detail}</span>
+    </div>
+  );
+}
 
 export default function ProjectDetailPage() {
   const { slug } = useParams();
-  const currentIndex = projects.findIndex((item) => item.slug === slug);
-  const project = projects[currentIndex];
-  const [activeImgIdx, setActiveImgIdx] = useState(0);
+  const projectIndex = projects.findIndex((p) => p.slug === slug);
 
-  useEffect(() => {
-    setActiveImgIdx(0);
-    document.body.style.overflow = '';
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [slug]);
-
-  if (!project) {
-    return (
-      <div className="min-h-[70svh] bg-[#FBFBF9] mx-auto max-w-3xl px-5 sm:px-6 pt-28 pb-20">
-        <div className="rounded-2xl border border-[#E4E4E2] bg-[#FFFFFF] p-10 text-center">
-          <h1 className="font-serif text-3xl text-[#1D1D1F]">Project not found</h1>
-          <p className="mt-2 text-sm text-[#6E6E73]">
-            The project you requested does not exist or has moved.
-          </p>
-          <div className="mt-6">
-            <Button as={Link} to="/#work" variant="primary">
-              <ArrowLeft size={15} />
-              <span>Back to Work</span>
-            </Button>
-          </div>
-        </div>
-      </div>
-    );
+  if (projectIndex === -1) {
+    return <Navigate to="/projects" replace />;
   }
 
-  const images = [project.cover, ...(project.gallery || []).filter((img) => img !== project.cover)];
-  const prevProject = projects[(currentIndex - 1 + projects.length) % projects.length];
-  const nextProject = projects[(currentIndex + 1) % projects.length];
+  const project = projects[projectIndex];
+  const prevProject = projects[(projectIndex - 1 + projects.length) % projects.length];
+  const nextProject = projects[(projectIndex + 1) % projects.length];
+  const { caseStudy } = project;
+
+  const topGridCols =
+    caseStudy.diagramTopRowCols === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2';
+  const bottomGridCols =
+    caseStudy.diagramBottomRowCols === 1 ? 'sm:grid-cols-1' : 'sm:grid-cols-2';
 
   return (
-    <article className="bg-[#FBFBF9] text-[#1D1D1F] pt-24 sm:pt-28 pb-16 px-4 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-6xl">
-        {/* Back Breadcrumb */}
+    <div className="max-w-[1120px] mx-auto px-gutter-md sm:px-gutter-lg md:px-gutter-xl pt-gutter-sm sm:py-gutter-xl flex flex-col gap-gutter-lg">
+      {/* Top Breadcrumb Bar (Medium+) */}
+      <div className="hidden sm:block">
         <Link
           to="/projects"
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#E4E4E2] bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-medium text-[#6E6E73] hover:text-[#1D1D1F] hover:border-[#1D1D1F]/30 transition-colors"
+          className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs -ml-gutter-md rounded-full text-primary dark:text-dark-primary hover:bg-primary-container/40 dark:hover:bg-dark-primary-container/40 font-label text-label-lg transition-colors duration-state-change ease-state-change"
         >
-          <ArrowLeft size={13} />
-          <span>Back to Work</span>
+          <span className="material-symbols-rounded text-[18px]" aria-hidden="true">
+            arrow_back
+          </span>
+          <span>Back to Projects</span>
         </Link>
+      </div>
 
-        {/* Hero Split */}
-        <Reveal immediate className="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          {/* Left: Identity & Overview */}
-          <div className="lg:col-span-6 flex flex-col justify-between">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="accent">
-                Project case study
-              </Badge>
-              <Badge variant="mono">
-                {String(currentIndex + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
-              </Badge>
-              <Badge variant="mono">{project.year}</Badge>
-            </div>
-
-            <h1 className="mt-3 font-serif text-4xl sm:text-5xl text-[#1D1D1F] leading-[1.04] tracking-tight">
+      {/* M3 Canonical Supporting Pane Layout (8 cols main / 4 cols sticky supporting pane) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-start">
+        {/* Left Main Pane (8 Columns) */}
+        <div className="lg:col-span-8 flex flex-col gap-gutter-lg sm:gap-gutter-xl">
+          {/* 1. Title Block */}
+          <header className="flex flex-col items-start gap-gutter-sm sm:gap-gutter-md">
+            <span className="px-gutter-sm sm:px-gutter-md py-1 sm:py-gutter-xs rounded-full bg-primary-container dark:bg-dark-primary-container text-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">
+              {caseStudy.caseStudyBadge || project.caseStudyBadge}
+            </span>
+            <h1 className="font-display text-display-sm-mobile md:text-display-sm text-on-surface dark:text-dark-on-surface text-balance">
               {project.title}
             </h1>
-            <p className="mt-1.5 text-base sm:text-lg text-[#6E6E73] font-medium">
-              {project.subtitle}
+            <p className="font-body text-body-lg text-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              {caseStudy.subtitle}
             </p>
-            <p className="mt-3 text-sm sm:text-[15px] text-[#6E6E73] leading-relaxed">
-              {project.overview}
-            </p>
+          </header>
 
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {project.tech.map((tech) => (
-                <Badge key={tech} variant="mono">
-                  {tech}
-                </Badge>
-              ))}
-            </div>
+          {/* Compact & Medium Horizontal 3-Metric Strip (matches MobileProjectDetail.html) */}
+          <section aria-label="Key metrics summary" className="lg:hidden grid grid-cols-3 gap-gutter-xs sm:gap-gutter-sm">
+            {caseStudy.keyMetrics.map((m) => (
+              <div
+                key={m.value}
+                className="bg-surface-container dark:bg-dark-surface-container rounded-lg p-gutter-sm sm:p-gutter-md flex flex-col gap-0.5"
+              >
+                <span className="inline-flex items-center gap-1 font-mono text-title-md sm:text-title-lg tabular-nums text-primary dark:text-dark-primary">
+                  {m.icon && (
+                    <span className="material-symbols-rounded symbol-filled text-[18px]" aria-hidden="true">
+                      {m.icon}
+                    </span>
+                  )}
+                  <span>{m.value}</span>
+                </span>
+                <span className="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">
+                  {m.mobileLabel || m.label}
+                </span>
+              </div>
+            ))}
+          </section>
 
-            <div className="mt-6 flex flex-wrap items-center gap-2.5">
-              {project.links?.github && (
-                <Button
-                  as="a"
-                  href={project.links.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  variant="primary"
-                  size="sm"
-                >
-                  <Github size={14} />
-                  <span>View Source</span>
-                  <ArrowUpRight size={13} />
-                </Button>
-              )}
-              {project.links?.live && (
-                <Button
-                  as="a"
-                  href={project.links.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  variant="secondary"
-                  size="sm"
-                >
-                  <span>Live Demo</span>
-                  <ArrowUpRight size={13} />
-                </Button>
-              )}
-            </div>
-          </div>
+          {/* 2. Architecture Visual Block (surface-container-lowest, zero border) */}
+          <section
+            aria-label="System architecture diagram"
+            className="bg-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-card sm:rounded-panel p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-xs sm:gap-gutter-md"
+          >
+            <span className="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">
+              {caseStudy.diagramTitle}
+            </span>
 
-          {/* Right: Cover Showcase */}
-          <div className="lg:col-span-6 rounded-2xl border border-[#E4E4E2] bg-[#FFFFFF] overflow-hidden">
-            <div className="aspect-[16/9] bg-[#F4F3EF] overflow-hidden">
-              <img
-                src={images[activeImgIdx]}
-                alt={project.title}
-                className="h-full w-full object-cover"
-              />
-            </div>
-
-            {images.length > 1 && (
-              <div className="p-2.5 border-t border-[#E4E4E2] bg-[#FFFFFF] flex items-center gap-2 overflow-x-auto no-scrollbar">
-                {images.map((src, i) => (
-                  <button
-                    key={src}
-                    type="button"
-                    onClick={() => setActiveImgIdx(i)}
-                    aria-label={`View screenshot ${i + 1}`}
-                    className={`h-10 w-16 rounded-lg overflow-hidden border transition-[border-color,opacity] cursor-pointer shrink-0 ${
-                      i === activeImgIdx
-                        ? 'border-[#FF703A] ring-2 ring-[#FF703A]/25'
-                        : 'border-[#E4E4E2] opacity-65 hover:opacity-100'
+            {/* Compact (<600px) vertical step stack */}
+            <div className="sm:hidden flex flex-col gap-1.5 pt-1">
+              {caseStudy.mobileDiagramSteps.map((step, i) => (
+                <div key={step.label} className="flex flex-col gap-1.5">
+                  <div
+                    className={`rounded-md px-3 py-2 font-mono text-label-sm ${
+                      step.emphasis === 'primary'
+                        ? 'bg-primary dark:bg-dark-primary text-on-primary dark:text-dark-on-primary'
+                        : 'bg-primary-container dark:bg-dark-primary-container text-on-primary-container dark:text-dark-on-primary-container'
                     }`}
                   >
-                    <img src={src} alt="" className="h-full w-full object-cover" />
-                  </button>
+                    {step.label}
+                  </div>
+                  {i < caseStudy.mobileDiagramSteps.length - 1 && (
+                    <div className="flex justify-center text-primary dark:text-dark-primary">
+                      <span className="material-symbols-rounded text-[16px]" aria-hidden="true">
+                        arrow_downward
+                      </span>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {/* Medium+ multi-column flow diagram */}
+            <div className="hidden sm:flex flex-col gap-gutter-md">
+              <div className={`grid grid-cols-1 ${topGridCols} gap-gutter-sm items-stretch`}>
+                {caseStudy.diagramTopRow.map((node) => (
+                  <DiagramNode key={node.title} {...node} />
                 ))}
               </div>
-            )}
-          </div>
-        </Reveal>
-
-        {/* Structured Breakdown */}
-        <Reveal delay={70} className="mt-7 grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div className="rounded-2xl border border-[#E4E4E2] bg-[#FFFFFF] p-5">
-            <div className="inline-flex items-center gap-2 text-[#FF703A]">
-              <Target size={15} />
-              <h2 className="text-sm font-semibold text-[#1D1D1F]">Problem</h2>
+              <div className="flex justify-center text-primary dark:text-dark-primary">
+                <span className="material-symbols-rounded text-[22px]" aria-hidden="true">
+                  arrow_downward
+                </span>
+              </div>
+              <div className={`grid grid-cols-1 ${bottomGridCols} gap-gutter-sm items-stretch`}>
+                {caseStudy.diagramBottomRow.map((node) => (
+                  <DiagramNode key={node.title} {...node} />
+                ))}
+              </div>
             </div>
-            <p className="mt-2.5 text-[13px] sm:text-sm text-[#6E6E73] leading-relaxed">
-              {project.problem}
-            </p>
-          </div>
+          </section>
 
-          <div className="rounded-2xl border border-[#E4E4E2] bg-[#FFFFFF] p-5">
-            <div className="inline-flex items-center gap-2 text-[#FF703A]">
-              <Layers size={15} />
-              <h2 className="text-sm font-semibold text-[#1D1D1F]">How it works</h2>
-            </div>
-            <p className="mt-2.5 text-[13px] sm:text-sm text-[#6E6E73] leading-relaxed">
-              {project.solution}
+          {/* 3. Deep-Dive Technical Sections */}
+          <section className="flex flex-col gap-gutter-xs sm:gap-gutter-sm">
+            <h2 className="font-title text-title-lg sm:font-headline sm:text-headline-md text-on-surface dark:text-dark-on-surface">
+              Problem &amp; Constraints
+            </h2>
+            <p className="font-body text-body-md sm:text-body-lg text-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              {caseStudy.problem}
             </p>
-          </div>
+          </section>
 
-          <div className="rounded-2xl border border-[#E4E4E2] bg-[#FFFFFF] p-5">
-            <div className="inline-flex items-center gap-2 text-[#FF703A]">
-              <BarChart3 size={15} />
-              <h2 className="text-sm font-semibold text-[#1D1D1F]">Results</h2>
-            </div>
-            <p className="mt-2.5 text-[13px] sm:text-sm text-[#6E6E73] leading-relaxed">
-              {project.impact}
-            </p>
-          </div>
-        </Reveal>
-
-        {/* Highlights */}
-        {project.achievements?.length > 0 && (
-          <Reveal delay={110} className="mt-4 rounded-2xl border border-[#E4E4E2] bg-[#FFFFFF] p-5">
-            <h3 className="text-xs font-mono text-[#6E6E73] mb-3">
-              Highlights
-            </h3>
-            <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {project.achievements.map((achievement) => (
-                <li
-                  key={achievement}
-                  className="flex items-start gap-2 rounded-xl border border-[#E4E4E2] bg-[#FBFBF9] p-3 text-xs sm:text-[13px] text-[#1D1D1F] leading-snug"
-                >
-                  <CheckCircle2 size={14} className="text-[#FF703A] shrink-0 mt-0.5" />
-                  <span>{achievement}</span>
+          <section className="flex flex-col gap-gutter-sm sm:gap-gutter-md">
+            <h2 className="font-title text-title-lg sm:font-headline sm:text-headline-md text-on-surface dark:text-dark-on-surface">
+              System Architecture &amp; Methodology
+            </h2>
+            <ol className="flex flex-col gap-gutter-sm sm:gap-gutter-md text-body-md sm:text-body-lg text-on-surface-variant dark:text-dark-on-surface-variant list-decimal pl-gutter-lg">
+              {caseStudy.methodology.map((item) => (
+                <li key={item.lead}>
+                  <strong className="text-on-surface dark:text-dark-on-surface font-medium">
+                    {item.lead}
+                  </strong>{' '}
+                  {item.text}
                 </li>
               ))}
+            </ol>
+          </section>
+
+          <section className="flex flex-col gap-gutter-sm sm:gap-gutter-md">
+            <h2 className="font-title text-title-lg sm:font-headline sm:text-headline-md text-on-surface dark:text-dark-on-surface">
+              Benchmarks &amp; Evaluation
+            </h2>
+            <div className="bg-surface-container dark:bg-dark-surface-container rounded-lg overflow-x-auto p-gutter-sm">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="text-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+                    {caseStudy.benchmarks.columns.map((col, colIdx) => (
+                      <th
+                        key={col}
+                        className={`px-gutter-md py-gutter-sm ${colIdx > 0 ? 'text-right' : ''}`}
+                      >
+                        {col}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="font-body text-body-md">
+                  {caseStudy.benchmarks.rows.map((row, rowIdx) => {
+                    const isStriped = rowIdx % 2 === 0;
+                    return (
+                      <tr
+                        key={row.cells[0]}
+                        className={
+                          isStriped
+                            ? 'bg-surface-container-lowest dark:bg-dark-surface-container-lowest'
+                            : ''
+                        }
+                      >
+                        {row.cells.map((cell, cellIdx) => {
+                          const isFirst = cellIdx === 0;
+                          const isLast = cellIdx === row.cells.length - 1;
+                          const isHighlighted = row.highlightCols?.includes(cellIdx);
+                          return (
+                            <td
+                              key={`${rowIdx}-${cellIdx}`}
+                              className={`px-gutter-md py-gutter-md ${
+                                isFirst ? (row.boldFirst ? 'font-medium' : '') : 'text-right font-mono text-mono-metric tabular-nums'
+                              } ${
+                                isHighlighted
+                                  ? 'text-primary dark:text-dark-primary'
+                                  : 'text-on-surface dark:text-dark-on-surface'
+                              } ${isStriped && isFirst ? 'rounded-l-md' : ''} ${
+                                isStriped && isLast ? 'rounded-r-md' : ''
+                              }`}
+                            >
+                              {cell}
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section className="flex flex-col gap-gutter-xs sm:gap-gutter-sm">
+            <h2 className="font-title text-title-lg sm:font-headline sm:text-headline-md text-on-surface dark:text-dark-on-surface">
+              Engineering Takeaways
+            </h2>
+            <ul className="flex flex-col gap-gutter-xs text-body-md sm:text-body-lg text-on-surface-variant dark:text-dark-on-surface-variant list-disc pl-gutter-lg">
+              {caseStudy.takeaways.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
             </ul>
-          </Reveal>
-        )}
+          </section>
 
-        {project.gallery?.length > 0 && (
-          <Reveal delay={140} className="mt-6">
-            <Gallery images={project.gallery} />
-          </Reveal>
-        )}
-
-        {/* Prev / Next Navigation Cards */}
-        <nav
-          aria-label="More projects"
-          className="mt-8 pt-6 border-t border-[#E4E4E2] grid grid-cols-1 sm:grid-cols-2 gap-4"
-        >
-          <Link
-            to={`/projects/${prevProject.slug}`}
-            className="group rounded-2xl border border-[#E4E4E2] bg-[#FFFFFF] hover:border-[#1D1D1F]/30 p-5 flex flex-col justify-between transition-colors"
+          {/* 4. Bottom Project Navigation */}
+          <nav
+            aria-label="Project pagination"
+            className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm sm:gap-gutter-md pt-gutter-xs sm:pt-gutter-md"
           >
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#6E6E73]">
-              <ArrowLeft size={13} />
-              Previous project
-            </span>
-            <p className="mt-2 font-serif text-xl text-[#1D1D1F] group-hover:text-[#FF703A] transition-colors">
-              {prevProject.title}{' '}
-              <span className="font-sans text-xs font-normal text-[#6E6E73]">
-                · {prevProject.subtitle}
+            <Link
+              to={`/projects/${prevProject.slug}`}
+              className="bg-surface-container dark:bg-dark-surface-container hover:bg-surface-container-high dark:hover:bg-dark-surface-container-high rounded-card p-gutter-lg flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change"
+            >
+              <span className="inline-flex items-center gap-1 font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">
+                <span className="material-symbols-rounded text-[15px]" aria-hidden="true">
+                  arrow_back
+                </span>
+                <span>Previous Project</span>
               </span>
-            </p>
-          </Link>
+              <span className="font-title text-title-md text-on-surface dark:text-dark-on-surface">
+                {prevProject.shortTitle}
+              </span>
+            </Link>
+            <Link
+              to={`/projects/${nextProject.slug}`}
+              className="bg-surface-container dark:bg-dark-surface-container hover:bg-surface-container-high dark:hover:bg-dark-surface-container-high rounded-card p-gutter-lg flex flex-col sm:items-end gap-gutter-xs transition-colors duration-state-change ease-state-change"
+            >
+              <span className="inline-flex items-center gap-1 font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">
+                <span>Next Project</span>
+                <span className="material-symbols-rounded text-[15px]" aria-hidden="true">
+                  arrow_forward
+                </span>
+              </span>
+              <span className="font-title text-title-md text-on-surface dark:text-dark-on-surface">
+                {nextProject.shortTitle}
+              </span>
+            </Link>
+          </nav>
+        </div>
 
-          <Link
-            to={`/projects/${nextProject.slug}`}
-            className="group rounded-2xl border border-[#E4E4E2] bg-[#FFFFFF] hover:border-[#1D1D1F]/30 p-5 flex flex-col justify-between text-left sm:text-right transition-colors"
-          >
-            <span className="inline-flex items-center sm:justify-end gap-1.5 font-mono text-xs text-[#6E6E73]">
-              Next project
-              <ArrowRight size={13} />
+        {/* Right Sticky Supporting Pane (4 Columns on Large, stacked metadata card below on Compact/Medium) */}
+        <aside className="lg:col-span-4 lg:sticky lg:top-gutter-xl bg-surface-container dark:bg-dark-surface-container rounded-panel lg:rounded-xl p-gutter-lg lg:p-[28px] flex flex-col gap-gutter-md lg:gap-gutter-lg">
+          {/* Role & Timeline (shown on Compact/Medium matching MobileProjectDetail.html) */}
+          <div className="lg:hidden flex flex-col gap-1">
+            <span className="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">
+              ROLE &amp; TIMELINE
             </span>
-            <p className="mt-2 font-serif text-xl text-[#1D1D1F] group-hover:text-[#FF703A] transition-colors">
-              {nextProject.title}{' '}
-              <span className="font-sans text-xs font-normal text-[#6E6E73]">
-                · {nextProject.subtitle}
+            <span className="font-title text-title-md text-on-surface dark:text-dark-on-surface">
+              {project.roleTimeline}
+            </span>
+          </div>
+
+          {/* Key Metrics (Desktop Sticky Pane) */}
+          <div className="hidden lg:flex flex-col gap-gutter-sm">
+            <h2 className="font-title text-title-md text-on-surface dark:text-dark-on-surface">
+              Key Metrics
+            </h2>
+            <div className="flex flex-col gap-gutter-sm">
+              {caseStudy.keyMetrics.map((m) => (
+                <div
+                  key={m.value}
+                  className="bg-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-lg p-gutter-md flex flex-col gap-gutter-xs"
+                >
+                  <span className="inline-flex items-center gap-1.5 font-mono text-mono-lg tabular-nums text-primary dark:text-dark-primary">
+                    {m.icon && (
+                      <span className="material-symbols-rounded symbol-filled text-[22px]" aria-hidden="true">
+                        {m.icon}
+                      </span>
+                    )}
+                    <span>{m.value}</span>
+                  </span>
+                  <span className="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">
+                    {m.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Tech Stack */}
+          <div className="flex flex-col gap-gutter-xs lg:gap-gutter-sm">
+            <h2 className="font-label text-label-sm lg:font-title lg:text-title-md text-on-surface-variant lg:text-on-surface dark:text-dark-on-surface-variant lg:dark:text-dark-on-surface">
+              <span className="lg:hidden">STACK</span>
+              <span className="hidden lg:inline">Tech Stack</span>
+            </h2>
+            <div className="flex flex-wrap gap-1.5 lg:gap-gutter-xs">
+              {caseStudy.techStack.map((tech) => (
+                <span
+                  key={tech}
+                  className="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high dark:bg-dark-surface-container-high text-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Links & Artifacts */}
+          <div className="flex flex-col gap-gutter-sm">
+            <h2 className="hidden lg:block font-title text-title-md text-on-surface dark:text-dark-on-surface">
+              Links &amp; Artifacts
+            </h2>
+            <a
+              href={project.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full inline-flex items-center justify-center gap-1.5 px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-primary dark:bg-dark-primary text-on-primary dark:text-dark-on-primary hover:opacity-90 font-label text-label-lg transition-colors duration-state-change ease-state-change"
+            >
+              <span>View Source on GitHub</span>
+              <span className="material-symbols-rounded text-[18px]" aria-hidden="true">
+                arrow_outward
               </span>
-            </p>
-          </Link>
-        </nav>
+            </a>
+            {project.links.website && (
+              <a
+                href={project.links.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-1.5 px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-primary-container dark:bg-dark-primary-container text-on-primary-container dark:text-dark-on-primary-container hover:bg-secondary-container dark:hover:bg-dark-secondary-container font-label text-label-lg transition-colors duration-state-change ease-state-change"
+              >
+                <span>Visit Landing Page</span>
+                <span className="material-symbols-rounded text-[18px]" aria-hidden="true">
+                  arrow_outward
+                </span>
+              </a>
+            )}
+            <Link
+              to="/projects"
+              className="hidden lg:inline-flex w-full items-center justify-center px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-surface-container-high dark:bg-dark-surface-container-high text-on-surface dark:text-dark-on-surface hover:bg-secondary-container dark:hover:bg-dark-secondary-container font-label text-label-lg transition-colors duration-state-change ease-state-change"
+            >
+              All Projects Directory
+            </Link>
+          </div>
+        </aside>
       </div>
-    </article>
+    </div>
   );
 }

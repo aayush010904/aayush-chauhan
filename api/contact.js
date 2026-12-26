@@ -15,12 +15,31 @@ function isRateLimited(ip) {
   }
 
   record.count += 1;
-  if (record.count > MAX_HITS) return true;
-  return false;
+  return record.count > MAX_HITS;
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function parseBody(body) {
+  if (!body) return {};
+  if (typeof body === 'string') {
+    try {
+      return JSON.parse(body);
+    } catch {
+      return {};
+    }
+  }
+  return body;
 }
 
 export default async function handler(req, res) {
-  // CORS headers
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -28,30 +47,47 @@ export default async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed.' });
 
-  // Rate-limit check
   const ip = req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown';
   if (isRateLimited(ip)) {
-    return res.status(429).json({ error: 'Too many requests. Please try again later.' });
+    return res.status(429).json({ error: 'Too many requests. Please try again in 15 minutes.' });
   }
 
-  const { name, email, message } = req.body;
+  const { name, email, subject, message } = parseBody(req.body);
 
-  // Basic validation
-  if (!name?.trim() || !email?.trim() || !message?.trim()) {
-    return res.status(400).json({ error: 'All fields are required.' });
+  const cleanName = String(name || '').trim();
+  const cleanEmail = String(email || '').trim();
+  const cleanSubject = String(subject || '').trim();
+  const cleanMessage = String(message || '').trim();
+
+  if (!cleanName || !cleanEmail || !cleanMessage) {
+    return res.status(400).json({ error: 'Please fill out your name, email, and message.' });
   }
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(email)) {
-    return res.status(400).json({ error: 'Invalid email address.' });
+  if (!emailRegex.test(cleanEmail)) {
+    return res.status(400).json({ error: 'Please enter a valid email address.' });
   }
 
-  // Gmail SMTP transport
+  const gmailUser = process.env.GMAIL_USER?.trim();
+  const gmailPass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, '');
+
+  if (!gmailUser || !gmailPass) {
+    return res.status(503).json({
+      error: 'Email service is not configured on this server. Please email directly.',
+    });
+  }
+
+  const mailSubject = cleanSubject
+    ? `Portfolio Contact (${cleanSubject}) from ${cleanName}`
+    : `Portfolio Contact from ${cleanName}`;
+
   const transporter = nodemailer.createTransport({
-    service: 'gmail',
+    host: 'smtp.gmail.com',
+    port: 465,
+    secure: true,
     auth: {
-      user: process.env.GMAIL_USER,
-      pass: process.env.GMAIL_APP_PASSWORD,
+      user: gmailUser,
+      pass: gmailPass,
     },
     connectionTimeout: 10000,
     greetingTimeout: 10000,
@@ -60,24 +96,25 @@ export default async function handler(req, res) {
 
   try {
     await transporter.sendMail({
-      from: `"Portfolio Contact" <${process.env.GMAIL_USER}>`,
-      to: process.env.GMAIL_USER,
-      replyTo: email,
-      subject: `Portfolio Contact from ${name}`,
-      text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+      from: `"Portfolio Contact" <${gmailUser}>`,
+      to: gmailUser,
+      replyTo: cleanEmail,
+      subject: mailSubject,
+      text: `Name: ${cleanName}\nEmail: ${cleanEmail}${cleanSubject ? `\nSubject: ${cleanSubject}` : ''}\n\n${cleanMessage}`,
       html: `
-        <div style="font-family:sans-serif;max-width:600px">
-          <h2 style="color:#1DB954">New Portfolio Message</h2>
-          <p><strong>From:</strong> ${name} &lt;${email}&gt;</p>
-          <hr style="border:none;border-top:1px solid #333" />
-          <p style="white-space:pre-wrap">${message}</p>
+        <div style="font-family:sans-serif;max-width:600px;color:#1F1F1F">
+          <h2 style="color:#0B57D0;margin-bottom:12px">New Portfolio Message</h2>
+          <p><strong>From:</strong> ${escapeHtml(cleanName)} &lt;${escapeHtml(cleanEmail)}&gt;</p>
+          ${cleanSubject ? `<p><strong>Subject:</strong> ${escapeHtml(cleanSubject)}</p>` : ''}
+          <hr style="border:none;border-top:1px solid #E7E8ED;margin:16px 0" />
+          <p style="white-space:pre-wrap;line-height:1.5">${escapeHtml(cleanMessage)}</p>
         </div>
       `,
     });
 
-    return res.json({ success: true, message: 'Message sent successfully!' });
+    return res.status(200).json({ success: true, message: 'Message sent.' });
   } catch (err) {
     console.error('Mail error:', err);
-    return res.status(500).json({ error: 'Failed to send message. Please try again.' });
+    return res.status(500).json({ error: 'Could not send message right now. Please email directly.' });
   }
 }
