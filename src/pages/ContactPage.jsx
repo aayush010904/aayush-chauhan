@@ -94,6 +94,9 @@ export default function ContactPage() {
             <img
               src={profile.avatar}
               alt={profile.name}
+              width="64"
+              height="64"
+              decoding="async"
               className="sm:hidden w-16 h-16 rounded-full object-cover shrink-0"
             />
             <div className="flex flex-col gap-0.5 sm:gap-gutter-sm">

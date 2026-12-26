@@ -6,7 +6,7 @@ export const profile = {
   eyebrowMobile: "NEW DELHI, B.TECH ECE + AI/ML (DU '27)",
   headline:
     'Building ML models, AI backends, and software that ships and runs fast.',
-  avatar: '/img/aayush_avatar.jpg',
+  avatar: '/img/aayush_avatar.webp',
   contact: {
     email: 'aayushchauhan019@gmail.com',
     phone: '+91 99581 06338',

@@ -71,7 +71,7 @@ export default function M3Shell({ children }) {
           ) : (
             <Link
               to="/"
-              aria-label="Aayush Chauhan Home"
+              aria-label="AC, Aayush Chauhan Home"
               className="w-9 h-9 rounded-full bg-primary-container dark:bg-dark-primary-container text-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center"
             >
               <span className="font-label text-label-lg">{profile.initials}</span>
@@ -129,7 +129,7 @@ export default function M3Shell({ children }) {
         <div className="flex flex-col items-center gap-gutter-xl w-full">
           <Link
             to="/"
-            aria-label="Aayush Chauhan Home"
+            aria-label="AC, Aayush Chauhan Home"
             className="w-12 h-12 rounded-full bg-primary-container dark:bg-dark-primary-container text-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center hover:bg-secondary-container dark:hover:bg-dark-secondary-container transition-colors duration-state-change ease-state-change"
           >
             <span className="font-title text-title-md">{profile.initials}</span>

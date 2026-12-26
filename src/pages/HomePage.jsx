@@ -12,6 +12,10 @@ export default function HomePage() {
           <img
             src={profile.avatar}
             alt={profile.name}
+            width="80"
+            height="80"
+            decoding="async"
+            fetchPriority="high"
             className="w-16 h-16 md:w-20 md:h-20 rounded-full object-cover shrink-0"
           />
           <div className="flex flex-col gap-0.5 sm:gap-gutter-xs">
