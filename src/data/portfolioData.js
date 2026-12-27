@@ -18,28 +18,14 @@ export const profile = {
     linkedinDisplay: 'linkedin.com/in/aayushchauhan019',
     resumeUrl: '/docs/resume-aayush.pdf',
   },
-  proofStrip: [
-    {
-      metric: '50% Faster',
-      labelDesktop: 'RCS prediction time at Indian Navy WDB',
-      labelMobile: 'RCS prediction at Navy WDB',
-    },
-    {
-      metric: '99.76% F1',
-      labelDesktop: 'HaritaX 4-backbone vision ensemble',
-      labelMobile: 'HaritaX vision ensemble',
-    },
-    {
-      metric: '2 Papers',
-      labelDesktop: 'Published at IEEE SMART and De Gruyter',
-      labelMobile: 'IEEE SMART and De Gruyter',
-    },
-    {
-      metric: '2x 1st Place',
-      labelDesktop: 'D3 Hackathon and HackLLM IIIT Delhi',
-      labelMobile: 'D3 and HackLLM IIIT Delhi',
-    },
-  ],
+  heroMeta: {
+    nowDesktop: 'Building Cadence & TokenGoblin · Open to ML / AI Engineering roles',
+    nowMobile: 'Building Cadence & TokenGoblin · Open to ML / AI roles',
+    trackRecordDesktop:
+      "Indian Navy WDB (−50% RCS) · Team India ISG '26 · IEEE & De Gruyter · 2× Hackathon 1st",
+    trackRecordMobile:
+      "Indian Navy WDB · Team India ISG '26 · 2 Papers · 2× 1st Place",
+  },
 };
 
 export const projectFilters = [
@@ -996,5 +982,51 @@ export const skillsMatrix = [
   {
     category: 'Data, Backend & MLOps',
     items: 'NumPy, Pandas, Matplotlib, FastAPI, Flask, Streamlit, REST APIs, Pydantic, Docker, Gunicorn, Git, Linux, GCP',
+  },
+];
+
+export const homeSkills = [
+  {
+    category: 'Languages',
+    items: [
+      { name: 'Python', core: true },
+      { name: 'C++', core: false },
+      { name: 'C', core: false },
+      { name: 'SQL', core: false },
+    ],
+  },
+  {
+    category: 'ML & Vision',
+    items: [
+      { name: 'PyTorch', core: true },
+      { name: 'YOLOv8', core: true },
+      { name: 'OpenCV', core: true },
+      { name: 'ViT & Swin', core: false },
+      { name: 'BERT', core: false },
+      { name: 'TensorFlow', core: false },
+      { name: 'Scikit-learn', core: false },
+    ],
+  },
+  {
+    category: 'GenAI & RAG',
+    items: [
+      { name: 'RAG Pipelines', core: true },
+      { name: 'LangChain', core: true },
+      { name: 'Groq / LLMs', core: true },
+      { name: 'Pinecone', core: false },
+      { name: 'Sentence Transformers', core: false },
+      { name: 'OCR', core: false },
+    ],
+  },
+  {
+    category: 'Backend & Systems',
+    items: [
+      { name: 'FastAPI', core: true },
+      { name: 'Docker', core: true },
+      { name: 'Linux', core: true },
+      { name: 'GTK4 & GStreamer', core: false },
+      { name: 'SQLite WAL', core: false },
+      { name: 'Git & GCP', core: false },
+    ],
   },
 ];
