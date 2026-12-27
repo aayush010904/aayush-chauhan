@@ -66,23 +66,23 @@ body {
 
 .m3-filled-input:focus {
   outline: none !important;
-  border-bottom: 2px solid #2E3135 !important;
+  border-bottom: 2px solid #1B2A4A !important;
   box-shadow: none !important;
 }
 
 .dark .m3-filled-input:focus {
-  border-bottom: 2px solid #C6CBD3 !important;
+  border-bottom: 2px solid #9EB8F0 !important;
 }
 
 button:focus-visible,
 a:focus-visible {
-  outline: 2px solid #2E3135;
+  outline: 2px solid #1B2A4A;
   outline-offset: 2px;
 }
 
 .dark button:focus-visible,
 .dark a:focus-visible {
-  outline-color: #C6CBD3;
+  outline-color: #9EB8F0;
 }
 
 .tabular-nums {
