@@ -59,7 +59,9 @@
     <script>
       (function () {
         try {
-          if (localStorage.getItem('m3-theme') === 'dark') {
+          var saved = localStorage.getItem('m3-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (saved === null && prefersDark)) {
             document.documentElement.classList.add('dark');
             var meta = document.querySelector('meta[name="theme-color"]');
             if (meta) meta.setAttribute('content', '#131316');
