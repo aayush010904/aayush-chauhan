@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { projectFilters, projects } from '../data/portfolioData';
+import ArchitectureBlueprint from '../components/shared/ArchitectureBlueprint';
 
 export default function ProjectsPage() {
   const [activeFilter, setActiveFilter] = useState('all');
@@ -14,7 +15,7 @@ export default function ProjectsPage() {
     <div className="max-w-[1120px] mx-auto px-gutter-md sm:px-gutter-lg md:px-gutter-xl pt-gutter-sm sm:py-section flex flex-col gap-gutter-md sm:gap-section">
       {/* 1. Page Header & M3 Filter Chip Row */}
       <header className="flex flex-col gap-gutter-sm sm:gap-gutter-md">
-        <h1 className="hidden sm:block font-headline text-headline-lg text-on-surface dark:text-dark-on-surface">
+        <h1 className="sr-only sm:not-sr-only font-headline text-headline-lg text-on-surface dark:text-dark-on-surface">
           Projects
         </h1>
         <p className="font-body text-body-md sm:text-body-lg text-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">
@@ -70,44 +71,9 @@ export default function ProjectsPage() {
               </h2>
             </div>
 
-            {/* Left 5 cols (Desktop): Schematic Architecture Flow */}
-            <div className="lg:col-span-5 bg-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-lg p-gutter-md sm:p-gutter-lg flex flex-col gap-1.5 sm:gap-gutter-sm">
-              <span className="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">
-                {project.architectureFlowTitle}
-              </span>
-
-              {/* Compact (<600px) single pill flow matching MobileProjects.html */}
-              <div className="sm:hidden font-mono text-label-sm text-on-primary-container dark:text-dark-on-primary-container bg-primary-container dark:bg-dark-primary-container rounded-md px-3 py-2">
-                {project.mobileFlowText}
-              </div>
-
-              {/* Medium+ vertical schematic blocks matching ProjectsDirectory.html */}
-              <div className="hidden sm:flex flex-col gap-gutter-xs">
-                {project.directoryFlowSteps.map((step, index) => {
-                  const isLast = index === project.directoryFlowSteps.length - 1;
-                  const showArrow = !isLast && !step.noArrowAfter;
-                  return (
-                    <div key={step.label} className="flex flex-col gap-gutter-xs">
-                      <div
-                        className={`rounded-md px-gutter-md py-gutter-sm font-mono text-mono-metric ${
-                          step.emphasis === 'primary'
-                            ? 'bg-primary dark:bg-dark-primary text-on-primary dark:text-dark-on-primary'
-                            : 'bg-primary-container dark:bg-dark-primary-container text-on-primary-container dark:text-dark-on-primary-container'
-                        }`}
-                      >
-                        {step.label}
-                      </div>
-                      {showArrow && (
-                        <div className="flex justify-center text-primary dark:text-dark-primary">
-                          <span className="material-symbols-rounded text-[18px]" aria-hidden="true">
-                            arrow_downward
-                          </span>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+            {/* Left 5 cols (Desktop): Compact Editorial Mini-Schematic */}
+            <div className="lg:col-span-5">
+              <ArchitectureBlueprint slug={project.slug} variant="compact" />
             </div>
 
             {/* Right 7 cols: Metadata, stats tiles, takeaways, actions */}

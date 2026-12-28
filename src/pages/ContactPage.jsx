@@ -117,7 +117,6 @@ export default function ContactPage() {
             <button
               type="button"
               onClick={handleCopyEmail}
-              aria-label={`Copy email address ${profile.contact.email}`}
               className="w-full text-left bg-surface-container dark:bg-dark-surface-container hover:bg-surface-container-high dark:hover:bg-dark-surface-container-high rounded-lg px-gutter-md sm:px-[20px] py-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer"
             >
               <div className="flex items-center gap-gutter-md min-w-0">
@@ -134,6 +133,7 @@ export default function ContactPage() {
                     Email
                   </span>
                   <span className="font-title text-title-md sm:font-body sm:text-body-md text-on-surface dark:text-dark-on-surface truncate">
+                    <span className="sr-only">Copy email address </span>
                     {profile.contact.email}
                   </span>
                 </div>
@@ -193,12 +193,12 @@ export default function ContactPage() {
                 <span className="hidden sm:inline-block material-symbols-rounded text-[22px] text-primary dark:text-dark-primary shrink-0" aria-hidden="true">
                   code
                 </span>
-                <div className="flex flex-col min-w-0">
+                <div className="flex flex-col gap-1 min-w-0">
                   <a
                     href={profile.contact.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-title text-title-md sm:font-body sm:text-body-md text-on-surface dark:text-dark-on-surface hover:text-primary dark:hover:text-dark-primary truncate transition-colors duration-state-change ease-state-change"
+                    className="inline-flex items-center min-h-[32px] font-title text-title-md sm:font-body sm:text-body-md text-on-surface dark:text-dark-on-surface hover:text-primary dark:hover:text-dark-primary truncate transition-colors duration-state-change ease-state-change"
                   >
                     {profile.contact.githubDisplay}
                   </a>
@@ -206,7 +206,7 @@ export default function ContactPage() {
                     href={profile.contact.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant hover:text-primary dark:hover:text-dark-primary truncate transition-colors duration-state-change ease-state-change"
+                    className="inline-flex items-center min-h-[32px] font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant hover:text-primary dark:hover:text-dark-primary truncate transition-colors duration-state-change ease-state-change"
                   >
                     {profile.contact.linkedinDisplay}
                   </a>

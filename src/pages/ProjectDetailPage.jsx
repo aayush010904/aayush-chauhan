@@ -1,21 +1,6 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { projects } from '../data/portfolioData';
-
-function DiagramNode({ title, detail, emphasis }) {
-  const toneClass =
-    emphasis === 'primary'
-      ? 'bg-primary dark:bg-dark-primary text-on-primary dark:text-dark-on-primary'
-      : emphasis === 'surface'
-      ? 'bg-surface-container dark:bg-dark-surface-container text-on-surface dark:text-dark-on-surface'
-      : 'bg-primary-container dark:bg-dark-primary-container text-on-primary-container dark:text-dark-on-primary-container';
-
-  return (
-    <div className={`${toneClass} rounded-lg p-gutter-md flex flex-col gap-gutter-xs`}>
-      <span className="font-mono text-mono-metric">{title}</span>
-      <span className="font-body text-body-md">{detail}</span>
-    </div>
-  );
-}
+import ArchitectureBlueprint from '../components/shared/ArchitectureBlueprint';
 
 export default function ProjectDetailPage() {
   const { slug } = useParams();
@@ -29,11 +14,6 @@ export default function ProjectDetailPage() {
   const prevProject = projects[(projectIndex - 1 + projects.length) % projects.length];
   const nextProject = projects[(projectIndex + 1) % projects.length];
   const { caseStudy } = project;
-
-  const topGridCols =
-    caseStudy.diagramTopRowCols === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2';
-  const bottomGridCols =
-    caseStudy.diagramBottomRowCols === 1 ? 'sm:grid-cols-1' : 'sm:grid-cols-2';
 
   return (
     <div className="max-w-[1120px] mx-auto px-gutter-md sm:px-gutter-lg md:px-gutter-xl pt-gutter-sm sm:py-gutter-xl flex flex-col gap-gutter-lg">
@@ -89,58 +69,8 @@ export default function ProjectDetailPage() {
             ))}
           </section>
 
-          {/* 2. Architecture Visual Block (surface-container-lowest, zero border) */}
-          <section
-            aria-label="System architecture diagram"
-            className="bg-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-card sm:rounded-panel p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-xs sm:gap-gutter-md"
-          >
-            <span className="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">
-              {caseStudy.diagramTitle}
-            </span>
-
-            {/* Compact (<600px) vertical step stack */}
-            <div className="sm:hidden flex flex-col gap-1.5 pt-1">
-              {caseStudy.mobileDiagramSteps.map((step, i) => (
-                <div key={step.label} className="flex flex-col gap-1.5">
-                  <div
-                    className={`rounded-md px-3 py-2 font-mono text-label-sm ${
-                      step.emphasis === 'primary'
-                        ? 'bg-primary dark:bg-dark-primary text-on-primary dark:text-dark-on-primary'
-                        : 'bg-primary-container dark:bg-dark-primary-container text-on-primary-container dark:text-dark-on-primary-container'
-                    }`}
-                  >
-                    {step.label}
-                  </div>
-                  {i < caseStudy.mobileDiagramSteps.length - 1 && (
-                    <div className="flex justify-center text-primary dark:text-dark-primary">
-                      <span className="material-symbols-rounded text-[16px]" aria-hidden="true">
-                        arrow_downward
-                      </span>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-
-            {/* Medium+ multi-column flow diagram */}
-            <div className="hidden sm:flex flex-col gap-gutter-md">
-              <div className={`grid grid-cols-1 ${topGridCols} gap-gutter-sm items-stretch`}>
-                {caseStudy.diagramTopRow.map((node) => (
-                  <DiagramNode key={node.title} {...node} />
-                ))}
-              </div>
-              <div className="flex justify-center text-primary dark:text-dark-primary">
-                <span className="material-symbols-rounded text-[22px]" aria-hidden="true">
-                  arrow_downward
-                </span>
-              </div>
-              <div className={`grid grid-cols-1 ${bottomGridCols} gap-gutter-sm items-stretch`}>
-                {caseStudy.diagramBottomRow.map((node) => (
-                  <DiagramNode key={node.title} {...node} />
-                ))}
-              </div>
-            </div>
-          </section>
+          {/* 2. Bespoke Editorial SVG Architecture Blueprint */}
+          <ArchitectureBlueprint slug={project.slug} variant="detail" />
 
           {/* 3. Deep-Dive Technical Sections */}
           <section className="flex flex-col gap-gutter-xs sm:gap-gutter-sm">

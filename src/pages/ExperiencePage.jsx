@@ -12,7 +12,7 @@ export default function ExperiencePage() {
     <div className="max-w-[1120px] mx-auto px-gutter-md sm:px-gutter-lg md:px-gutter-xl pt-gutter-sm sm:py-section flex flex-col gap-gutter-lg sm:gap-[40px]">
       {/* 1. Header */}
       <header className="flex flex-col gap-gutter-sm">
-        <h1 className="hidden sm:block font-headline text-headline-lg text-on-surface dark:text-dark-on-surface">
+        <h1 className="sr-only sm:not-sr-only font-headline text-headline-lg text-on-surface dark:text-dark-on-surface">
           Experience &amp; Research
         </h1>
         <p className="font-body text-body-md sm:text-body-lg text-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">

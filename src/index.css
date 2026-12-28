@@ -4,10 +4,64 @@
 
 :root {
   color-scheme: light;
+  --bp-bg: #FFFFFF;
+  --bp-surface: #FFFFFF;
+  --bp-surface-muted: #EDEDF2;
+  --bp-ink: #1F1F1F;
+  --bp-ink-muted: #444746;
+  --bp-primary: #1B2A4A;
+  --bp-on-primary: #FFFFFF;
+  --bp-hairline: rgba(31, 31, 31, 0.14);
+  --bp-hairline-strong: rgba(27, 42, 74, 0.30);
+  --bp-edge: rgba(27, 42, 74, 0.36);
+  --bp-edge-active: #1B2A4A;
+  --bp-zone-bg: rgba(214, 226, 255, 0.24);
+  --bp-dot: rgba(27, 42, 74, 0.13);
 }
 
 .dark {
   color-scheme: dark;
+  --bp-bg: #0E0E11;
+  --bp-surface: #141418;
+  --bp-surface-muted: #212126;
+  --bp-ink: #E4E2E6;
+  --bp-ink-muted: #C4C6D0;
+  --bp-primary: #9EB8F0;
+  --bp-on-primary: #102145;
+  --bp-hairline: rgba(228, 226, 230, 0.14);
+  --bp-hairline-strong: rgba(158, 184, 240, 0.36);
+  --bp-edge: rgba(158, 184, 240, 0.42);
+  --bp-edge-active: #9EB8F0;
+  --bp-zone-bg: rgba(35, 55, 97, 0.28);
+  --bp-dot: rgba(158, 184, 240, 0.14);
+}
+
+.blueprint-canvas {
+  background-color: var(--bp-bg);
+  background-image: radial-gradient(var(--bp-dot) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.blueprint-node {
+  transition: opacity 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.blueprint-node:focus-visible {
+  outline: none;
+}
+
+.blueprint-node:focus-visible rect {
+  stroke: var(--bp-edge-active);
+  stroke-width: 2.25;
+}
+
+.blueprint-edge {
+  transition: stroke 150ms cubic-bezier(0.2, 0, 0, 1), stroke-width 150ms cubic-bezier(0.2, 0, 0, 1), opacity 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+dialog.blueprint-dialog::backdrop {
+  background-color: rgba(11, 17, 30, 0.56);
+  backdrop-filter: blur(4px);
 }
 
 *,
