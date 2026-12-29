@@ -4,8 +4,8 @@ import {
   experienceData,
   leadershipHonors,
   publications,
-  skillsMatrix,
 } from '../data/portfolioData';
+import SkillsMatrix from '../components/shared/SkillsMatrix';
 
 export default function ExperiencePage() {
   return (
@@ -25,7 +25,8 @@ export default function ExperiencePage() {
         {experienceData.map((exp) => (
           <article
             key={exp.id}
-            className="bg-surface-container dark:bg-dark-surface-container rounded-panel sm:rounded-xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md"
+            id={exp.id}
+            className="bg-surface-container dark:bg-dark-surface-container rounded-panel sm:rounded-xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md scroll-mt-24"
           >
             <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
               <h2 className="font-title text-title-lg text-on-surface dark:text-dark-on-surface">
@@ -50,7 +51,7 @@ export default function ExperiencePage() {
       {/* 3. Publications & Leadership */}
       <section aria-label="Publications and leadership" className="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
         {/* Left: Peer-Reviewed Publications */}
-        <div className="flex flex-col gap-gutter-md">
+        <div id="publications" className="flex flex-col gap-gutter-md scroll-mt-24">
           <h2 className="font-headline text-headline-md text-on-surface dark:text-dark-on-surface">
             Peer-Reviewed Publications
           </h2>
@@ -152,32 +153,7 @@ export default function ExperiencePage() {
       </section>
 
       {/* 5. Technical Skills Matrix */}
-      <section
-        aria-labelledby="skills-heading"
-        className="bg-surface-container dark:bg-dark-surface-container rounded-panel sm:rounded-xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md sm:gap-gutter-lg"
-      >
-        <h2
-          id="skills-heading"
-          className="font-headline text-headline-md text-on-surface dark:text-dark-on-surface"
-        >
-          Technical Skills Matrix
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
-          {skillsMatrix.map((group) => (
-            <div
-              key={group.category}
-              className="bg-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-lg p-gutter-lg flex flex-col gap-gutter-sm"
-            >
-              <h3 className="font-title text-title-md text-primary dark:text-dark-primary">
-                {group.category}
-              </h3>
-              <p className="font-body text-body-md text-on-surface dark:text-dark-on-surface">
-                {group.items}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <SkillsMatrix />
     </div>
   );
 }
